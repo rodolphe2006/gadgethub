@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+:root {
+  /* ============================COLORS=================== */
+  --main-color: #0096c8;
+  --second-color: #d9effb;
+  --bright-color: #f1faff;
+  --my-gray: #565656;
+  --my-black: black;
+  --card-bg: #f4f5fb;
+  /* ============================Fonts=================== */
+  --Main-font-familly: "Comfortaa", sans-serif;
+  --second-font: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--bright-color);
+  position: relative;
+  transition: all 0.5s ease-in;
+}

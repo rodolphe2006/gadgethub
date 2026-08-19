@@ -1,0 +1,135 @@
+.gh-navbar {
+  width: 100%;
+  max-height: 80px;
+  height: 80px;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+.gh-container {
+  width: 95%;
+  height: 100%;
+  margin: 0 auto;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+
+  background-color: var(--bright-color);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.126);
+  transition: all 0.5s ease;
+}
+.nav-opened {
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  transition: all 0.5s ease;
+  box-shadow: none;
+}
+.gh-container button {
+  background-color: transparent;
+  width: 24px;
+  height: 24px;
+  border: none;
+  color: var(--main-color);
+}
+.menu-icon {
+  width: 100%;
+  height: 100%;
+}
+.brand {
+  max-width: 125px;
+}
+.brand div {
+  width: 100%;
+  overflow: hidden;
+}
+.brand img {
+  width: 100%;
+  object-fit: cover;
+}
+.nav-links {
+  background-color: rgba(255, 255, 255, 0.201);
+  backdrop-filter: blur(20px);
+  position: fixed;
+  top: 80px;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+.nav-links div {
+  background-color: var(--bright-color);
+  height: 100%;
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 32px;
+}
+.links {
+  color: var(--main-color);
+  font-family: var(--Main-font-familly);
+  font-weight: bold;
+  letter-spacing: 2%;
+  font-size: clamp(14px, 8vh, 16px);
+  padding: 8px;
+  text-align: center;
+
+  border-radius: 100px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+.links.active {
+  background-color: var(--main-color);
+  color: var(--bright-color);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.126);
+}
+.links:hover {
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.126);
+  background-color: var(--main-color);
+  color: var(--bright-color);
+  transform: translateY(-2px);
+}
+
+.nav-links.open {
+  transform: translateX(0);
+}
+.pc-menu {
+  display: none;
+}
+@media (min-width: 768px) {
+  .gh-container {
+    width: 70%;
+  }
+  .gh-container button {
+    display: none;
+  }
+  .pc-menu {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+  }
+  .pc-menu a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.12);
+  }
+  .pc-menu a.active {
+    background-color: var(--main-color);
+    color: var(--bright-color);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.126);
+  }
+}
