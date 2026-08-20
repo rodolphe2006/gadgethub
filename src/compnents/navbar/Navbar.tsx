@@ -14,7 +14,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="gh-navbar">
+    <nav className={`gh-navbar   ${open ? "fill" : ""}`}>
       <div className={`gh-container  ${open ? "nav-opened" : ""}`}>
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <div className="logo-container">

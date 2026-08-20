@@ -6,6 +6,11 @@
   top: 0;
   left: 0;
   z-index: 100;
+  transition: all 0.5s ease;
+}
+.fill {
+  background-color: var(--bright-color);
+  transition: all 0.5s ease;
 }
 .gh-container {
   width: 95%;
@@ -111,7 +116,12 @@
 }
 @media (min-width: 768px) {
   .gh-container {
-    width: 70%;
+    width: 80%;
+  }
+}
+@media (min-width: 1000px) {
+  .gh-container {
+    width: 85%;
   }
   .gh-container button {
     display: none;

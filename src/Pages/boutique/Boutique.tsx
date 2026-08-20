@@ -1,9 +1,11 @@
-import React from 'react'
+import Herosection from "../../compnents/heroSection/Herosection";
 
 function Boutique() {
   return (
-    <div>Boutique</div>
-  )
+    <div>
+      <Herosection />
+    </div>
+  );
 }
 
-export default Boutique
+export default Boutique;
