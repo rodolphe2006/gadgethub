@@ -1,0 +1,61 @@
+.SearchBar {
+  position: relative;
+  width: 80%;
+  height: 36px;
+  border-radius: 40px;
+  overflow: hidden;
+  border: 2px solid var(--bright-color);
+  transition: border-color 0.2s ease;
+}
+
+.SearchBar:focus-within {
+  border-color: var(--main-color);
+}
+
+.SearchBar input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  font-size: 14px;
+  padding: 8px 12px;
+  outline: transparent;
+  font-family: var(--second-font);
+  letter-spacing: 4%;
+}
+.SearchBar button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 4px;
+  height: 28px;
+  width: 50px;
+  border-radius: 32px;
+  border: none;
+  background-color: var(--second-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--main-color);
+  transition: all 0.2s ease;
+}
+.SearchBar button:hover {
+  color: var(--bright-color);
+  background-color: var(--main-color);
+  transition: all 0.5s ease;
+  scale: 0.9;
+}
+.SearchBar button .icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 768px) {
+  .SearchBar {
+    width: 40%;
+  }
+}
+@media (min-width: 1024px) {
+  .SearchBar {
+    width: 40%;
+  }
+}
