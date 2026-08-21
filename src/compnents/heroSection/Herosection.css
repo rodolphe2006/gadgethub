@@ -10,7 +10,7 @@
   background: var(--gradiant-color);
   margin: 0 auto;
   border-radius: 16px;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.126);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.317);
   padding: 16px;
   overflow: hidden;
 }
