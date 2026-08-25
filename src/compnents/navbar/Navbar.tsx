@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
@@ -7,7 +7,7 @@ import logo from "../../assets/Gadgethub.png";
 import { FaUser } from "react-icons/fa";
 import { TiShoppingCart } from "react-icons/ti";
 import { FaPhoneAlt } from "react-icons/fa";
-
+import SearchBar from "../searchContainer/searchbar/SearchBar";
 const actions = [
   { icon: <FaUser className="icon" />, name: "Compte" },
   { icon: <TiShoppingCart className="icon" />, name: "Panier" },
@@ -27,7 +27,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`gh-navbar ${open ? "fill" : ""} ${scrolled ? "is-scrolled" : ""}`}
+      className={`gh-navbar ${open ? "fill nav-is-open" : ""} ${scrolled ? "is-scrolled" : ""}`}
     >
       <div className={`gh-container  ${open ? "nav-opened" : ""}`}>
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
@@ -53,7 +53,7 @@ export default function Navbar() {
           className={`nav-links ${open ? "open" : ""}`}
           onClick={() => setOpen(false)}
         >
-          <div>
+          <div className="menu-container">
             <div className="profil-cart ">
               {actions.map((a, index) => (
                 <button key={index}>
@@ -66,6 +66,7 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
+        <SearchBar />
         <div className="pc-menu">
           <div className="profil-cart">
             {actions.map((a, index) => (
