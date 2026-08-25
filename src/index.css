@@ -14,7 +14,14 @@
   --my-gray: #565656;
   --my-black: black;
   --card-bg: #f4f5fb;
-  --gradiant-color: linear-gradient(to bottom, #00aeeb, #004a62);
+  --gradiant-color: linear-gradient(
+    135deg,
+    #000d12 0%,
+    #002937 35%,
+    #004a62 70%,
+    #0a6f91 100%
+  );
+  --dark-color: #004a62;
   /* ============================Fonts=================== */
   --Main-font-familly: "Comfortaa", sans-serif;
   --second-font: "Inter", sans-serif;
@@ -23,18 +30,12 @@
 body {
   background-color: var(--bright-color);
   position: relative;
-  transition: all 0.5s ease-in;
 }
-@media (min-width: 1440px) {
-  body {
-    width: 80%;
-    margin: 0 auto;
-  }
-}
+
 @media (max-width: 768px) and (orientation: landscape) {
   /* Styles for phones in landscape */
   body {
-    width: 80%;
+    width: 100%;
     margin: 0 auto;
   }
 }
