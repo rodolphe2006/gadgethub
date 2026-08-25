@@ -1,20 +1,34 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
 import logo from "../../assets/Gadgethub.png";
+import { FaUser } from "react-icons/fa";
+import { TiShoppingCart } from "react-icons/ti";
+import { FaPhoneAlt } from "react-icons/fa";
 
-const menu = [
-  { name: "Boutique", to: "/" },
-  { name: "Á propos", to: "/About" },
-  { name: "Contacts", to: "/contact" },
+const actions = [
+  { icon: <FaUser className="icon" />, name: "Compte" },
+  { icon: <TiShoppingCart className="icon" />, name: "Panier" },
 ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 0);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className={`gh-navbar   ${open ? "fill" : ""}`}>
+    <nav
+      className={`gh-navbar ${open ? "fill" : ""} ${scrolled ? "is-scrolled" : ""}`}
+    >
       <div className={`gh-container  ${open ? "nav-opened" : ""}`}>
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <div className="logo-container">
@@ -40,31 +54,28 @@ export default function Navbar() {
           onClick={() => setOpen(false)}
         >
           <div>
-            {menu.map((m) => (
-              <NavLink
-                key={m.name}
-                to={m.to}
-                className={({ isActive }) =>
-                  `links ${isActive ? "active" : ""}`
-                }
-                onClick={() => setOpen(false)}
-              >
-                {m.name}
-              </NavLink>
-            ))}
+            <div className="profil-cart ">
+              {actions.map((a, index) => (
+                <button key={index}>
+                  {a.icon} {a.name}
+                </button>
+              ))}
+            </div>
+            <button className="contact">
+              <FaPhoneAlt className="icon" /> Contact
+            </button>
           </div>
         </nav>
         <div className="pc-menu">
-          {menu.map((m) => (
-            <NavLink
-              key={m.name}
-              to={m.to}
-              className={({ isActive }) => `links ${isActive ? "active" : ""}`}
-              onClick={() => setOpen(false)}
-            >
-              {m.name}
-            </NavLink>
-          ))}
+          <div className="profil-cart">
+            {actions.map((a, index) => (
+              <button key={index}>{a.icon}</button>
+            ))}
+          </div>
+
+          <button className="contact">
+            <FaPhoneAlt /> Contact
+          </button>
         </div>
       </div>
     </nav>
