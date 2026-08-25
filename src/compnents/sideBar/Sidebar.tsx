@@ -1,12 +1,8 @@
 import "./sidebar.css";
 import { CategoriesList } from "../../data/CategoriesList";
-import { FaUser } from "react-icons/fa";
-import { TiShoppingCart } from "react-icons/ti";
-import { FaPhoneAlt } from "react-icons/fa";
-const actions = [
-  { icon: <FaUser className="icon" /> },
-  { icon: <TiShoppingCart className="icon" /> },
-];
+
+
+
 function Sidebar() {
   return (
     <div className="side-bar">
@@ -19,18 +15,6 @@ function Sidebar() {
             return <button key={cleanCategory}>{cleanCategory}</button>;
           })}
         </ul>
-      </div>
-
-      <div className="sidebar-cta">
-        <div className="profil-cart">
-          {actions.map((a, index) => (
-            <button key={index}>{a.icon}</button>
-          ))}
-        </div>
-
-        <button className="contact">
-          <FaPhoneAlt /> Contact
-        </button>
       </div>
     </div>
   );
