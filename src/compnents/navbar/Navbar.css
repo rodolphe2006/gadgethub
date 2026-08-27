@@ -169,6 +169,11 @@
   }
 }
 @media (min-width: 1000px) {
+  .gh-container {
+    justify-content: center;
+    gap: 10%;
+  }
+
   .gh-navbar .SearchBar {
     display: block;
   }

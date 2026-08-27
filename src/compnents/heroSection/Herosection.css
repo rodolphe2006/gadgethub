@@ -13,7 +13,7 @@
 .heroSection .container {
   position: absolute;
   inset: 0;
-  padding: 16px;
+
   width: 100%;
   height: 100%;
   margin-top: 50px;
@@ -74,7 +74,7 @@
 }
 .image-container {
   width: 35%;
-  height: 60%;
+  height: 80%;
   overflow: hidden;
 }
 
@@ -88,9 +88,15 @@
   .heroSection .container {
     flex-direction: column;
     padding: none;
-    margin-top: 100px;
+    margin-top: 20px;
     width: 100%;
     gap: 0;
+  }
+  .image-container {
+    max-height: 60%;
+  }
+  .heroSection .container {
+    justify-content: flex-start;
   }
   .header {
     width: 100%;
@@ -138,15 +144,28 @@
     gap: 2rem;
   }
   .image-container {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+    width: 50%;
+    max-height: 70%;
+  }
+  .heroSection .container {
+    justify-content: flex-start;
   }
 
   .image-hero {
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+  .header h1 {
+    letter-spacing: 2%;
+    font-size: clamp(16px, 8vh, 36px);
+    line-height: 44px;
+    text-align: center;
+  }
+  .heroSection p {
+    letter-spacing: 4%;
+
+    text-align: center;
   }
 }
 @media (min-width: 1440px) {
