@@ -1,93 +1,105 @@
-import { useEffect, useRef } from "react";
 import "./novelty.css";
 import image from "../../assets/image_test.png";
+import { FaChevronLeft } from "react-icons/fa";
+import { FaChevronRight } from "react-icons/fa";
+import { useNoveltyCarousel } from "./useNoveltyCarousel";
 const novelty_List = [
-  { id: 1, image: image, name: "Apple AirPods Max", state: "Neuf" },
+  { id: 1, image: image, name: "Apple AirPods Max", state: "debut" },
   { id: 2, image: image, name: "Apple AirPods Max", state: "Neuf" },
   { id: 3, image: image, name: "Apple AirPods Max", state: "Neuf" },
+  { id: 4, image: image, name: "Apple AirPods Max", state: "Neuf" },
+  { id: 5, image: image, name: "Apple AirPods Max", state: "Neuf" },
+  { id: 6, image: image, name: "Apple AirPods Max", state: "fin" },
 ];
 
 function Novelty() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    const indicator = indicatorRef.current;
-    if (!container || !indicator) return;
-
-    const updateIndicator = () => {
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      const progress = maxScroll > 0 ? container.scrollLeft / maxScroll : 0;
-      indicator.style.transform = `translateX(${progress * 100}%)`;
-    };
-
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
-    const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    let timer: number | undefined;
-
-    const stopAutoplay = () => {
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
-
-    const startAutoplay = () => {
-      stopAutoplay();
-      if (!mediaQuery.matches || reducedMotionQuery.matches) return;
-
-      timer = window.setTimeout(() => {
-        container.scrollTo({ left: container.scrollWidth, behavior: "smooth" });
-        timer = window.setTimeout(() => {
-          container.scrollTo({ left: 0, behavior: "smooth" });
-          startAutoplay();
-        }, 2800);
-      }, 2800);
-    };
-
-    const handleMediaChange = () => {
-      stopAutoplay();
-      if (!mediaQuery.matches)
-        container.scrollTo({ left: 0, behavior: "auto" });
-      startAutoplay();
-    };
-
-    container.addEventListener("scroll", updateIndicator, { passive: true });
-    container.addEventListener("pointerdown", stopAutoplay);
-    container.addEventListener("pointerup", startAutoplay);
-    mediaQuery.addEventListener("change", handleMediaChange);
-    reducedMotionQuery.addEventListener("change", handleMediaChange);
-    updateIndicator();
-    startAutoplay();
-
-    return () => {
-      stopAutoplay();
-      container.removeEventListener("scroll", updateIndicator);
-      container.removeEventListener("pointerdown", stopAutoplay);
-      container.removeEventListener("pointerup", startAutoplay);
-      mediaQuery.removeEventListener("change", handleMediaChange);
-      reducedMotionQuery.removeEventListener("change", handleMediaChange);
-    };
-  }, []);
+  const {
+    titleRef,
+    scrollAreaRef,
+    containerRef,
+    currentPage,
+    currentItemIndex,
+    isLaptop,
+    ITEMS_PER_PAGE,
+    scroll,
+  } = useNoveltyCarousel({ items: novelty_List, itemsPerPage: 3 });
 
   return (
     <div className="novelty">
-      <h1>Nos dernières Nouveautés</h1>
-      <div className="novelty-scroll-area">
+      <h1 ref={titleRef}>Nos dernières Nouveautés</h1>
+      <div className="novelty-scroll-area" ref={scrollAreaRef}>
         <div className="container-2" ref={containerRef}>
           {novelty_List.map((i) => (
             <div key={i.id} className="item-container">
-              <div>
-                <img src={i.image} alt="item image" />
-              </div>
+              <div className="box">
+                <div className="img-container">
+                  <img src={i.image} alt="item image" />
+                </div>
 
-              <h3>{i.name}</h3>
-              <span>{i.state}</span>
+                <h3>{i.name}</h3>
+                <span>{i.state}</span>
+              </div>
             </div>
           ))}
         </div>
-        <div className="novelty-scroll-indicator" aria-hidden="true">
-          <span ref={indicatorRef} />
+
+        <div className="navigate">
+          {" "}
+          <button onClick={() => scroll(-1)}>
+            <FaChevronLeft />
+          </button>{" "}
+          <button onClick={() => scroll(1)}>
+            <FaChevronRight />
+          </button>
+        </div>
+
+        <div className="indicators">
+          {isLaptop
+            ? // Laptop: show 2 page indicators
+              Array.from({
+                length: Math.ceil(novelty_List.length / ITEMS_PER_PAGE),
+              }).map((_, pageIndex) => (
+                <button
+                  key={pageIndex}
+                  className={`indicator-dot ${pageIndex === currentPage ? "active" : ""}`}
+                  onClick={() => {
+                    const container = containerRef.current;
+                    if (container) {
+                      const itemWidth =
+                        container.querySelector(".item-container")
+                          ?.clientWidth ?? 0;
+                      const gap = 24;
+                      const itemStep = itemWidth + gap;
+                      const pageStep = itemStep * ITEMS_PER_PAGE;
+                      container.scrollTo({
+                        left: pageIndex * pageStep,
+                        behavior: "smooth",
+                      });
+                    }
+                  }}
+                />
+              ))
+            : // Mobile/Tablet: show individual item indicators
+              novelty_List.map((_, index) => (
+                <button
+                  key={index}
+                  className={`indicator-dot ${index === currentItemIndex ? "active" : ""}`}
+                  onClick={() => {
+                    const container = containerRef.current;
+                    if (container) {
+                      const itemWidth =
+                        container.querySelector(".item-container")
+                          ?.clientWidth ?? 0;
+                      const gap = 24;
+                      const itemStep = itemWidth + gap;
+                      container.scrollTo({
+                        left: index * itemStep,
+                        behavior: "smooth",
+                      });
+                    }
+                  }}
+                />
+              ))}
         </div>
       </div>
     </div>
