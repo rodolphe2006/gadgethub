@@ -29,13 +29,12 @@ export function animateArrivals(element: HTMLDivElement) {
       opacity: 0,
       scale: 0.9,
       y: 200,
-      filter: "blur(10px)",
     },
     {
       opacity: 1,
       scale: 1,
       y: 0,
-      filter: "blur(0px)",
+
       ease: "power1",
       duration: 0.6,
       scrollTrigger: {

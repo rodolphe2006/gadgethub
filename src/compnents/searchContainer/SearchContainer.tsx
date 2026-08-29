@@ -4,8 +4,8 @@ import "./searchContainer.css";
 function SearchContainer() {
   return (
     <div className="search-container">
-      <Categories />
       <SearchBar />
+      <Categories />
     </div>
   );
 }

@@ -238,7 +238,7 @@
     gap: 1rem;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1440px) {
   .novelty-scroll-area {
     width: 80%;
     margin: 0 auto;

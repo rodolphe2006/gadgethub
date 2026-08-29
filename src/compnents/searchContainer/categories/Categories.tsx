@@ -29,7 +29,7 @@ function Categories() {
 
   return (
     <div className="categories" ref={categoriesRef}>
-      <h2 id="category-label">Category</h2>
+      <h2 id="category-label">Category :</h2>
       <button
         aria-expanded={isOpen}
         aria-haspopup="listbox"

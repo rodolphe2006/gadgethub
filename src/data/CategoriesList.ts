@@ -1,5 +1,5 @@
 export const CategoriesList = [
-  "Tout",
+  "Toutes",
   "Cartes de développement",
   "Capteurs",
   " Modules électroniques",
