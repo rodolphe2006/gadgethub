@@ -25,7 +25,7 @@ function Novelty() {
   } = useNoveltyCarousel({ items: novelty_List, itemsPerPage: 3 });
 
   return (
-    <div className="novelty">
+    <section className="novelty">
       <h1 ref={titleRef}>Nos dernières Nouveautés</h1>
       <div className="novelty-scroll-area" ref={scrollAreaRef}>
         <div className="container-2" ref={containerRef}>
@@ -102,7 +102,7 @@ function Novelty() {
               ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
