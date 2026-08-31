@@ -66,7 +66,7 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
-        <SearchBar />
+        <SearchBar type={"text"} />
         <div className="pc-menu">
           <div className="profil-cart">
             {actions.map((a, index) => (

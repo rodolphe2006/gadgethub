@@ -25,7 +25,9 @@ function Footer() {
 
           <div className="follow">
             <h1>Suivez-nous</h1>
-            <a href="">TikTok</a>
+            <a href="https://www.tiktok.com/@gadgethub3107?is_from_webapp=1&sender_device=pc">
+              TikTok
+            </a>
           </div>
         </div>
 

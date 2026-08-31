@@ -1,15 +1,16 @@
-import { useLayoutEffect, useRef, useState, RefObject } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import { animateHeader, animateArrivals } from "../../animation/noveltyAnim";
 
 interface UseNoveltyCarouselProps {
-  items: Array<{ id: number; [key: string]: any }>;
+  items: Array<{ id: number; [key: string]: unknown }>;
   itemsPerPage?: number;
 }
 
 interface UseNoveltyCarouselReturn {
-  titleRef: RefObject<HTMLHeadingElement>;
-  scrollAreaRef: RefObject<HTMLDivElement>;
-  containerRef: RefObject<HTMLDivElement>;
+  titleRef: RefObject<HTMLHeadingElement | null>;
+  scrollAreaRef: RefObject<HTMLDivElement | null>;
+  containerRef: RefObject<HTMLDivElement | null>;
   currentPage: number;
   currentItemIndex: number;
   isLaptop: boolean;
