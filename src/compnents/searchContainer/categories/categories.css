@@ -1,0 +1,121 @@
+.categories {
+  position: relative;
+  width: 80%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.categories h2 {
+  font-family: var(--Main-font-familly);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2%;
+  color: var(--dark-color);
+}
+
+.category-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 70%;
+  padding: 8px;
+  border: 1px solid var(--main-color);
+  border-radius: 8px;
+  color: var(--main-color);
+  background-color: var(--bright-color);
+  cursor: pointer;
+  font-family: var(--second-font);
+  font-size: 14px;
+  text-align: left;
+}
+
+.category-trigger:focus-visible {
+  outline: 3px solid rgb(0 150 200 / 20%);
+  outline-offset: 2px;
+}
+
+.category-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--main-color);
+  border-bottom: 2px solid var(--main-color);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 0.2s ease;
+}
+
+.category-chevron.is-open {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.category-menu {
+  width: 70%;
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 2px);
+  right: 0;
+  max-height: 280px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border-radius: 0 0 8px 8px;
+  background: var(--bright-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.144);
+  list-style: none;
+  transform-origin: top center;
+  animation: category-menu-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@keyframes category-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.category-option {
+  padding: 8px;
+  border-radius: 5px;
+  color: var(--my-gray);
+  cursor: pointer;
+  font-family: var(--second-font);
+  font-size: clamp(12px, 8vh, 14px);
+  width: 100%;
+}
+
+.category-option:hover,
+.category-option.is-active,
+.category-option[aria-selected="true"] {
+  color: var(--bright-color);
+  background: var(--main-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-menu,
+  .category-chevron {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .categories {
+    max-width: none;
+    width: 40%;
+  }
+}
+@media (min-width: 1024px) {
+  .categories {
+    display: none;
+  }
+}

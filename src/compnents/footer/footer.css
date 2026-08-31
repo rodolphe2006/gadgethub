@@ -1,0 +1,149 @@
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: var(--dark-color);
+  margin-top: 70px;
+  width: 100%;
+  padding: 14px 8px;
+}
+.logo {
+  width: 60%;
+
+  margin: 0 auto;
+}
+.logo img {
+  width: 100%;
+  object-fit: cover;
+}
+.lien-rapides,
+.follow,
+.subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.lien-rapides ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.lien-rapides h1,
+.follow h1,
+.subscribe h1 {
+  color: var(--bright-color);
+  font-size: clamp(12px, 8vh, 14px);
+  font-family: var(--Main-font-familly);
+  font-weight: 900;
+  letter-spacing: 4%;
+}
+.lien-rapides a,
+.follow a {
+  color: rgb(177, 177, 177);
+  font-size: 12px;
+  font-family: var(--second-font);
+  letter-spacing: 4%;
+  font-weight: 300;
+  text-decoration: underline;
+}
+.follow-liens {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+}
+.subscribe p {
+  font-family: var(--second-font);
+  letter-spacing: 4%;
+  color: rgb(177, 177, 177);
+  font-weight: 300;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 4px 8px;
+  text-align: center;
+}
+footer .subscribe-btn {
+  width: 70px;
+}
+.last {
+  width: 100%;
+  background-color: var(--main-color);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bright-color);
+}
+.last p {
+  font-family: var(--Main-font-familly);
+  font-size: 8px;
+  letter-spacing: 4%;
+}
+
+.footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+}
+footer .SearchBar {
+  width: 90%;
+}
+@media (min-width: 768px) {
+  .logo {
+    width: 30%;
+  }
+  footer .SearchBar {
+    width: 70%;
+  }
+  .footer-container {
+    width: 100%;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 0px 4px;
+    align-items: flex-start;
+  }
+}
+@media (min-width: 1024px) {
+  .footer-container {
+    align-items: flex-start;
+  }
+  footer {
+    margin-top: 0px;
+  }
+  .logo {
+    width: 15%;
+  }
+  .footer-container {
+    flex-direction: row;
+    gap: 0;
+  }
+  .follow-liens {
+    width: 20%;
+    max-width: 50%;
+    max-width: 50%;
+    justify-content: space-around;
+    margin-left: 70px;
+  }
+  .subscribe {
+    width: 50%;
+    max-width: 50%;
+  }
+}
+@media (min-width: 1440px) {
+  .footer-container {
+    width: 80%;
+  }
+  .last p {
+    font-size: 14px;
+  }
+}

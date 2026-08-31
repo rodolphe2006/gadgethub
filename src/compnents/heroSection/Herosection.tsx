@@ -1,7 +1,7 @@
 import "./Herosection.css";
-import arduinoImage from "../../assets/Arduinos.png";
+import arduinoImage from "../../assets/Rectangle 18.png";
 import { animateHeroSlide } from "../../animation/herosection";
-import phone from "../../assets/Phone.png";
+import phone from "../../assets/Rectangle 17.png";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 

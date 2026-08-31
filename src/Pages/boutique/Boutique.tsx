@@ -1,10 +1,16 @@
 import Herosection from "../../compnents/heroSection/Herosection";
+import Mainboutique from "../../compnents/Mainboutique/Mainboutique";
+import Novelty from "../../compnents/novelty/Novelty";
+import SearchContainer from "../../compnents/searchContainer/SearchContainer";
 
 function Boutique() {
   return (
-    <div>
+    <>
       <Herosection />
-    </div>
+      <Novelty />
+      <SearchContainer />
+      <Mainboutique />
+    </>
   );
 }
 
