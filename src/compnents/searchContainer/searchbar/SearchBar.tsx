@@ -1,13 +1,21 @@
 import { IoSearchSharp } from "react-icons/io5";
 import "./searchbar.css";
-function SearchBar() {
+
+type Props = {
+  type: React.HTMLInputTypeAttribute;
+};
+function SearchBar({ type }: Props) {
   return (
     <div className="SearchBar">
-      <input type="text" placeholder="Recherche..." />
+      <input type={type} placeholder="Recherche..." />
 
-      <button>
-        <IoSearchSharp className="icon" />
-      </button>
+      {type === "mail" ? (
+        <button className="subscribe-btn">S'inscrire</button>
+      ) : (
+        <button>
+          <IoSearchSharp className="icon" />
+        </button>
+      )}
     </div>
   );
 }
