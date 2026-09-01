@@ -1,0 +1,47 @@
+.input {
+  width: 75%;
+  margin: 0 auto;
+
+  position: relative;
+  height: 36px;
+
+  overflow: hidden;
+  border-radius: 40px;
+  transition: border-color 0.2s ease;
+}
+.input input {
+  width: 100%;
+  height: 100%;
+  font-family: var(--second-font);
+  font-size: 14px;
+  font-weight: 600;
+  padding-left: 44px;
+  background-color: var(--second-color);
+  color: black;
+  outline: none;
+  border: 0px solid var(--main-color);
+}
+.input:focus-within {
+  border: 2px solid var(--main-color);
+  background-color: var(--bright-color);
+  transform: translateY(-4px) scale(1.02);
+
+  transition: all 0.2s ease;
+}
+
+.input .icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--main-color);
+}
+.input .icon :first-child {
+  width: 20px;
+  height: 20px;
+  color: var(--bright-color);
+}

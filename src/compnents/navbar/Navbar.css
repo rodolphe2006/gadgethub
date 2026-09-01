@@ -172,6 +172,12 @@
   .gh-container {
     justify-content: center;
     gap: 10%;
+    transition: all 0.3s ease;
+  }
+  .new-menu {
+    justify-content: space-between;
+    width: 70%;
+    transition: all 0.3s ease;
   }
 
   .gh-navbar .SearchBar {
@@ -199,6 +205,7 @@
     justify-content: center;
     gap: 2.5rem;
   }
+
   .profil-cart button {
     width: 32px;
     height: 32px;
