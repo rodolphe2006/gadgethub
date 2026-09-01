@@ -1,4 +1,5 @@
 import "./Herosection.css";
+import "../../animation/animatedbg.css";
 import arduinoImage from "../../assets/Rectangle 18.png";
 import { animateHeroSlide } from "../../animation/herosection";
 import phone from "../../assets/Rectangle 17.png";
@@ -75,7 +76,7 @@ function Herosection() {
   }, []);
 
   return (
-    <section className="heroSection">
+    <section className="heroSection aurora-bg">
       {heroContents.map((d, index) => (
         <div
           className="container"
