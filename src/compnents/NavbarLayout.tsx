@@ -7,12 +7,15 @@ type Props = { children?: React.ReactNode };
 export default function NavbarLayout({ children }: Props) {
   const location = useLocation();
   const isAuthPage = location.pathname === "/Authentication";
+  const isPannierPage = location.pathname === "/Pannier";
+  const hideSearch = isAuthPage || isPannierPage;
+  const hideFooter = isAuthPage || isPannierPage;
 
   return (
     <>
-      <Navbar hideSearch={isAuthPage} />
+      <Navbar hideSearch={hideSearch} />
       <main>{children}</main>
-      {!isAuthPage && <Footer />}
+      {!hideFooter && <Footer />}
     </>
   );
 }
