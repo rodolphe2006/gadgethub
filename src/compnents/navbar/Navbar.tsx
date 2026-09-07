@@ -15,21 +15,26 @@ const actions = [
 
 type NavbarProps = {
   hideSearch?: boolean;
+  disableSticky?: boolean;
 };
 
-export default function Navbar({ hideSearch = false }: NavbarProps) {
+export default function Navbar({
+  hideSearch = false,
+  disableSticky = false,
+}: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 0);
+    const handleScroll = () =>
+      setScrolled(!disableSticky && window.scrollY > 0);
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [disableSticky]);
 
   return (
     <nav

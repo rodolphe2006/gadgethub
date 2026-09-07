@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Authentication from "./Pages/Authentication/Authentication";
 import Boutique from "./Pages/boutique/Boutique";
-import Contact from "./Pages/contact/Contact";
+import Contact from "./Pages/about/About";
 import Pannier from "./Pages/pannier/Pannier";
 import NavbarLayout from "./compnents/NavbarLayout";
 function App() {

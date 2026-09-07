@@ -3,7 +3,7 @@
   margin: 0 auto;
 
   position: relative;
-  height: 36px;
+  height: 40px;
 
   overflow: hidden;
   border-radius: 40px;
@@ -14,7 +14,7 @@
   height: 100%;
   font-family: var(--second-font);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   padding-left: 44px;
   background-color: var(--second-color);
   color: black;
