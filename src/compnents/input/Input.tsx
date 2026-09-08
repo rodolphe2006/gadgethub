@@ -1,9 +1,9 @@
 import { MdPassword } from "react-icons/md";
-import { FaUserCircle } from "react-icons/fa";
+import { FaUserCircle, FaPhoneAlt } from "react-icons/fa";
 import { IoMailSharp } from "react-icons/io5";
 import "./input.css";
 type Props = {
-  type: "password" | "mail" | "name";
+  type: "password" | "mail" | "name" | "tel";
 };
 
 function Input(props: Props) {
@@ -14,8 +14,10 @@ function Input(props: Props) {
           <MdPassword />
         ) : props.type === "mail" ? (
           <IoMailSharp />
-        ) : (
+        ) : props.type === "name" ? (
           <FaUserCircle />
+        ) : (
+          <FaPhoneAlt />
         )}
       </div>
 

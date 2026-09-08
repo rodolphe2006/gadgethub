@@ -3,7 +3,7 @@ import { FaGoogle } from "react-icons/fa6";
 type SignInProps = {
   onLogin: () => void;
 };
-const fields = ["password", "mail", "name"] as const;
+const fields = ["name", "mail", "tel", "password"] as const;
 function SignIn({ onLogin }: SignInProps) {
   return (
     <div className="auth-content">

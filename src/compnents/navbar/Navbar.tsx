@@ -4,9 +4,9 @@ import "./Navbar.css";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
 import logo from "../../assets/Gadgethub.png";
-import { FaUser } from "react-icons/fa";
+import { FaUser, FaBookOpen } from "react-icons/fa";
 import { TiShoppingCart } from "react-icons/ti";
-import { FaPhoneAlt } from "react-icons/fa";
+
 import SearchBar from "../searchContainer/searchbar/SearchBar";
 const actions = [
   { icon: <FaUser className="icon" />, name: "Compte", to: "/Authentication" },
@@ -15,21 +15,26 @@ const actions = [
 
 type NavbarProps = {
   hideSearch?: boolean;
+  disableSticky?: boolean;
 };
 
-export default function Navbar({ hideSearch = false }: NavbarProps) {
+export default function Navbar({
+  hideSearch = false,
+  disableSticky = false,
+}: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 0);
+    const handleScroll = () =>
+      setScrolled(!disableSticky && window.scrollY > 0);
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [disableSticky]);
 
   return (
     <nav
@@ -69,8 +74,8 @@ export default function Navbar({ hideSearch = false }: NavbarProps) {
                 </button>
               ))}
             </div>
-            <button className="contact" onClick={() => navigate("/contact")}>
-              <FaPhoneAlt className="icon" /> Contact
+            <button className="contact" onClick={() => navigate("/about")}>
+              <FaBookOpen className="icon" /> À propos
             </button>
           </div>
         </nav>
@@ -84,8 +89,8 @@ export default function Navbar({ hideSearch = false }: NavbarProps) {
             ))}
           </div>
 
-          <button className="contact" onClick={() => navigate("/contact")}>
-            <FaPhoneAlt /> Contact
+          <button className="contact" onClick={() => navigate("/about")}>
+            <FaBookOpen /> À propos
           </button>
         </div>
       </div>

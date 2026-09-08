@@ -1,6 +1,6 @@
 import "./Herosection.css";
 import "../../animation/animatedbg.css";
-import arduinoImage from "../../assets/Rectangle 18.png";
+
 import { animateHeroSlide } from "../../animation/herosection";
 import phone from "../../assets/Rectangle 17.png";
 import { useLayoutEffect, useRef } from "react";
@@ -15,30 +15,6 @@ const heroContents = [
     cta: "Explorer",
     action: "",
   },
-  {
-    image: arduinoImage,
-    header: "Donnez vie à vos créations.",
-    subtitle:
-      "Arduino, ESP32, capteurs et composants électroniques pour transformer vos idées en projets concrets.",
-    cta: "Découvrir",
-    action: "",
-  },
-  {
-    image: arduinoImage,
-    header: "Les composants qui donnent vie à vos circuits.",
-    subtitle:
-      "Transistors, transformateurs, résistances, condensateurs et bien plus pour construire des solutions électroniques fiables.",
-    cta: "Découvrir",
-    action: "",
-  },
-  {
-    image: phone,
-    header: "Commandez en ligne, recevez sans déplacement.",
-    subtitle:
-      "Commandez vos matériels électroniques en quelques clics et recevez-les directement à votre adresse.",
-    cta: "Se faire livrer",
-    action: "",
-  },
 ];
 
 function Herosection() {
@@ -51,25 +27,8 @@ function Herosection() {
     if (!slides.length) return;
 
     const context = gsap.context(() => {
-      gsap.set(slides, { autoAlpha: 0 });
       gsap.set(slides[0], { autoAlpha: 1 });
       animateHeroSlide(slides[0]);
-
-      let activeIndex = 0;
-      const interval = window.setInterval(() => {
-        const nextIndex = (activeIndex + 1) % slides.length;
-        gsap.to(slides[activeIndex], {
-          autoAlpha: 0,
-          duration: 0.35,
-          onComplete: () => {
-            gsap.set(slides[nextIndex], { autoAlpha: 1 });
-            animateHeroSlide(slides[nextIndex]);
-          },
-        });
-        activeIndex = nextIndex;
-      }, 8000);
-
-      return () => window.clearInterval(interval);
     });
 
     return () => context.revert();
