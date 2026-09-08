@@ -8,16 +8,16 @@ export default function NavbarLayout({ children }: Props) {
   const location = useLocation();
   const isAuthPage = location.pathname === "/Authentication";
   const isPannierPage = location.pathname === "/Pannier";
-  const isAboutPage = location.pathname === "/contact";
   const hideSearch = isAuthPage || isPannierPage;
-  const hideFooter = isAuthPage || isPannierPage;
+  const isAboutPage = location.pathname === "/about";
+  const showFooter = isAboutPage;
   const disableSticky = isAboutPage;
 
   return (
     <>
       <Navbar hideSearch={hideSearch} disableSticky={disableSticky} />
       <main>{children}</main>
-      {!hideFooter && <Footer />}
+      {showFooter && <Footer />}
     </>
   );
 }

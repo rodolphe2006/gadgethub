@@ -3,30 +3,66 @@ import "../../animation/animatedbg.css";
 import { FaAngleRight } from "react-icons/fa";
 import { useLayoutEffect, useRef } from "react";
 import aboutheroanimate from "../../animation/aboutheroAnimate";
-import { animateStackSection } from "../../animation/stackSection";
+
 import { sectioncontent, link } from "../../data/sectionContent";
 import { steps } from "../../data/CommentAcheter";
 import Input from "../../compnents/input/Input";
 import { contactInfo } from "../../data/contactInfo";
-import { SiWhatsapp } from "react-icons/si";
-import { FaPhoneAlt } from "react-icons/fa";
-import { IoIosMail } from "react-icons/io";
+import { animateCards } from "../../animation/animateCard";
+import { animateContactSection } from "../../animation/animateContactSection";
+import animateSidebar from "../../animation/animateSidebar";
+
 const input = ["name", "mail", "tel"] as const;
 
 function About() {
   const heroRef = useRef<HTMLElement | null>(null);
   const stackSectionRef = useRef<HTMLElement | null>(null);
+  const aboutSectionsRef = useRef<HTMLElement | null>(null);
+
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const contactSectionRef = useRef<HTMLElement | null>(null);
+  const feedbackIntroRef = useRef<HTMLDivElement>(null);
+  const feedbackContainerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!cardsRef.current) return;
+    return animateCards(cardsRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!cardsRef.current) return;
+
+    return animateCards(cardsRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!contactSectionRef.current) return;
+
+    return animateContactSection(contactSectionRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!feedbackIntroRef.current) return;
+
+    return animateContactSection(feedbackIntroRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!feedbackContainerRef.current) return;
+
+    return animateSidebar(feedbackContainerRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!aboutSectionsRef.current) return;
+
+    return animateSidebar(aboutSectionsRef.current);
+  }, []);
 
   useLayoutEffect(() => {
     if (!heroRef.current) return;
 
     return aboutheroanimate(heroRef.current);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!stackSectionRef.current) return;
-
-    return animateStackSection(stackSectionRef.current);
   }, []);
 
   return (
@@ -44,34 +80,29 @@ function About() {
           ))}
         </ul>
       </section>
-
-      {sectioncontent.map((c, k) => (
-        <section key={k} id={c.id} className="about-sections">
-          <h1>{c.h1}</h1>
-          <p>{c.p}</p>
-        </section>
-      ))}
+      <section ref={aboutSectionsRef}>
+        {sectioncontent.map((c, k) => (
+          <div key={k} id={c.id} className="about-sections">
+            <h1>{c.h1}</h1>
+            <p>{c.p}</p>
+          </div>
+        ))}
+      </section>
 
       <section ref={stackSectionRef} className="stack-section" id="C-A">
         <h1> Comment acheter chez Gadgethub </h1>
-        <div className="cards">
+        <div className="cards" ref={cardsRef}>
           {steps.map((s, k) => (
-            <div key={k} className={`card `}>
+            <div key={k} className="items card-stack-section">
               <span>{s.id}</span>
-              <div className="img">
-                <img src={s.img} alt="" />
-              </div>
-
-              <div className={`descript  ${s.class}`}>
-                <h2>{s.title}</h2>
-                <p>{s.description}</p>
-              </div>
+              <h2>{s.title}</h2>
+              <p>{s.description}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="contact-section">
+      <section ref={contactSectionRef} className="contact-section" id="C-N">
         <div>
           <h1>
             Une question ? <br /> Besoin d'un composant spécifique ?
@@ -79,15 +110,16 @@ function About() {
           <p>Notre équipe est disponible pour vous accompagner.</p>
         </div>
 
-        <button>Contacter-nous</button>
+        <button className="cta">Contacter-nous</button>
       </section>
       <section className="feed-back">
-        <div>
+        <div className="about-img"></div>
+        <div ref={feedbackIntroRef}>
           <h1>Laissez un feedback </h1>
           <p> Votre avis nous aide à améliorer nos services. </p>
         </div>
 
-        <div className="feed-back-container">
+        <div ref={feedbackContainerRef} className="feed-back-container">
           <div className="contact-info">
             {contactInfo.map((c, k) => (
               <div key={k}>
@@ -105,7 +137,7 @@ function About() {
                 <Input type={i} key={k} />
               ))}
             </div>
-            <div>
+            <div className="envoyer">
               <textarea name="" id="" placeholder="Ecrivez Ici"></textarea>
               <button>Envoyer</button>
             </div>

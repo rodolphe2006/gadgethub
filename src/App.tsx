@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Authentication from "./Pages/Authentication/Authentication";
 import Boutique from "./Pages/boutique/Boutique";
-import Contact from "./Pages/about/About";
+import About from "./Pages/about/About";
 import Pannier from "./Pages/pannier/Pannier";
 import NavbarLayout from "./compnents/NavbarLayout";
 function App() {
@@ -10,7 +10,7 @@ function App() {
       <Routes>
         <Route index element={<Boutique />} />
         <Route path="/Authentication" element={<Authentication />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About />} />
         <Route path="/Pannier" element={<Pannier />} />
       </Routes>
     </NavbarLayout>
