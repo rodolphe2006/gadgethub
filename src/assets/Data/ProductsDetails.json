@@ -1,0 +1,177 @@
+{
+  "esp32-devkit-v1": {
+    "name": "ESP32 DevKit V1",
+    "image": "https://placehold.co/600x600?text=ESP32+DevKit",
+    "category": "Microcontrôleurs",
+    "price": 12.5,
+    "currency": "USD",
+    "condition": "Neuf",
+    "description": "L'ESP32 DevKit V1 est une carte de développement performante intégrant le Wi-Fi et le Bluetooth. Elle est idéale pour la domotique, les objets connectés, l'automatisation et les projets IoT.",
+    "specifications": [
+      {
+        "label": "Microcontrôleur",
+        "value": "ESP32"
+      },
+      {
+        "label": "Wi-Fi",
+        "value": "802.11 b/g/n"
+      },
+      {
+        "label": "Bluetooth",
+        "value": "Bluetooth 4.2"
+      },
+      {
+        "label": "Tension",
+        "value": "3.3V"
+      },
+      {
+        "label": "Alimentation",
+        "value": "USB 5V"
+      }
+    ]
+  },
+
+  "arduino-uno-r3": {
+    "name": "Arduino Uno R3",
+    "image": "https://placehold.co/600x600?text=Arduino+Uno",
+    "category": "Microcontrôleurs",
+    "price": 15,
+    "currency": "USD",
+    "condition": "Neuf",
+    "description": "L'Arduino Uno R3 est une carte de développement très populaire, parfaite pour les étudiants, les débutants et les passionnés d'électronique souhaitant créer leurs premiers projets.",
+    "specifications": [
+      {
+        "label": "Microcontrôleur",
+        "value": "ATmega328P"
+      },
+      {
+        "label": "Tension de fonctionnement",
+        "value": "5V"
+      },
+      {
+        "label": "Entrée recommandée",
+        "value": "7-12V"
+      },
+      {
+        "label": "Broches numériques",
+        "value": "14"
+      },
+      {
+        "label": "Broches analogiques",
+        "value": "6"
+      }
+    ]
+  },
+
+  "fer-a-souder-60w": {
+    "name": "Fer à souder 60W",
+    "image": "https://placehold.co/600x600?text=Fer+a+souder",
+    "category": "Outils",
+    "price": 9.99,
+    "currency": "USD",
+    "condition": "Neuf",
+    "description": "Fer à souder de 60W conçu pour les réparations électroniques, l'assemblage de circuits et les travaux de précision nécessitant une chauffe rapide.",
+    "specifications": [
+      {
+        "label": "Puissance",
+        "value": "60W"
+      },
+      {
+        "label": "Tension",
+        "value": "220V"
+      },
+      {
+        "label": "Température",
+        "value": "200-450°C"
+      },
+      {
+        "label": "Panne",
+        "value": "Remplaçable"
+      }
+    ]
+  },
+
+  "alimentation-12v-5a": {
+    "name": "Alimentation 12V 5A",
+    "image": "https://placehold.co/600x600?text=Alimentation+12V",
+    "category": "Alimentation",
+    "price": 11,
+    "currency": "USD",
+    "condition": "Neuf",
+    "description": "Bloc d'alimentation stabilisé 12V 5A adapté aux projets électroniques, aux caméras de surveillance, aux rubans LED et aux systèmes nécessitant une alimentation fiable.",
+    "specifications": [
+      {
+        "label": "Entrée",
+        "value": "100-240V AC"
+      },
+      {
+        "label": "Sortie",
+        "value": "12V DC"
+      },
+      {
+        "label": "Courant",
+        "value": "5A"
+      },
+      {
+        "label": "Puissance",
+        "value": "60W"
+      }
+    ]
+  },
+
+  "multimetre-numerique": {
+    "name": "Multimètre numérique",
+    "image": "https://placehold.co/600x600?text=Multimetre",
+    "category": "Outils",
+    "price": 15000,
+    "currency": "Fc",
+    "condition": "Occasion",
+    "description": "Multimètre numérique compact permettant de mesurer la tension, le courant et la résistance. Un outil essentiel pour le diagnostic et le dépannage électronique.",
+    "specifications": [
+      {
+        "label": "Tension DC",
+        "value": "600V max"
+      },
+      {
+        "label": "Tension AC",
+        "value": "600V max"
+      },
+      {
+        "label": "Résistance",
+        "value": "20 MΩ"
+      },
+      {
+        "label": "Continuité",
+        "value": "Oui"
+      }
+    ]
+  },
+
+  "kit-arduino-debutant": {
+    "name": "Kit Arduino Débutant",
+    "image": "https://placehold.co/600x600?text=Kit+Arduino",
+    "category": "Kits électroniques",
+    "price": 28,
+    "currency": "USD",
+    "condition": "Neuf",
+    "description": "Kit complet pour débuter en électronique comprenant une carte Arduino, une breadboard, des LED, des capteurs, des résistances et plusieurs accessoires pour réaliser des projets pratiques.",
+    "specifications": [
+      {
+        "label": "Carte incluse",
+        "value": "Arduino Uno R3"
+      },
+      {
+        "label": "Breadboard",
+        "value": "830 points"
+      },
+      {
+        "label": "Capteurs",
+        "value": "10+"
+      },
+      {
+        "label": "Composants",
+        "value": "150+"
+      }
+    ]
+  }
+}

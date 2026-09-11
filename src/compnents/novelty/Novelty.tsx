@@ -1,18 +1,16 @@
 import "./novelty.css";
-import image from "../../assets/image_test.png";
+
 import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { useNoveltyCarousel } from "./useNoveltyCarousel";
-const novelty_List = [
-  { id: 1, image: image, name: "Apple AirPods Max", state: "debut" },
-  { id: 2, image: image, name: "Apple AirPods Max", state: "Neuf" },
-  { id: 3, image: image, name: "Apple AirPods Max", state: "Neuf" },
-  { id: 4, image: image, name: "Apple AirPods Max", state: "Neuf" },
-  { id: 5, image: image, name: "Apple AirPods Max", state: "Neuf" },
-  { id: 6, image: image, name: "Apple AirPods Max", state: "fin" },
-];
+import Products from "../../assets/Data/Products.json";
+import productDetails from "../../assets/Data/ProductsDetails.json";
+import { useModal } from "../../hooks/useModal";
+
+type ProductId = keyof typeof productDetails;
 
 function Novelty() {
+  const { openModal } = useModal();
   const {
     titleRef,
     scrollAreaRef,
@@ -22,25 +20,35 @@ function Novelty() {
     isLaptop,
     ITEMS_PER_PAGE,
     scroll,
-  } = useNoveltyCarousel({ items: novelty_List, itemsPerPage: 3 });
+  } = useNoveltyCarousel({ items: Products, itemsPerPage: 3 });
 
   return (
     <section className="novelty">
       <h1 ref={titleRef}>Nos dernières Nouveautés</h1>
       <div className="novelty-scroll-area" ref={scrollAreaRef}>
         <div className="container-2" ref={containerRef}>
-          {novelty_List.map((i) => (
-            <div key={i.id} className="item-container">
-              <div className="box">
-                <div className="img-container">
-                  <img src={i.image} alt="item image" />
-                </div>
+          {Products.map((i) => {
+            const productId = i.id as ProductId;
 
-                <h3>{i.name}</h3>
-                <span>{i.state}</span>
+            return (
+              <div
+                key={productId}
+                className="item-container"
+                onClick={() => {
+                  openModal(productId);
+                }}
+              >
+                <div className="box">
+                  <div className="img-container">
+                    <img src={i.image} alt="item image" />
+                  </div>
+
+                  <h3>{i.name}</h3>
+                  <span>{i.condition}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="navigate">
@@ -57,7 +65,7 @@ function Novelty() {
           {isLaptop
             ? // Laptop: show 2 page indicators
               Array.from({
-                length: Math.ceil(novelty_List.length / ITEMS_PER_PAGE),
+                length: Math.ceil(Products.length / ITEMS_PER_PAGE),
               }).map((_, pageIndex) => (
                 <button
                   key={pageIndex}
@@ -80,7 +88,7 @@ function Novelty() {
                 />
               ))
             : // Mobile/Tablet: show individual item indicators
-              novelty_List.map((_, index) => (
+              Products.map((_, index) => (
                 <button
                   key={index}
                   className={`indicator-dot ${index === currentItemIndex ? "active" : ""}`}

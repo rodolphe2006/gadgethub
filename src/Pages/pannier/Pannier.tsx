@@ -1,8 +1,14 @@
 import "./pannier.css";
 import { IoTrashBinOutline } from "react-icons/io5";
 import { FaChevronRight } from "react-icons/fa";
-import { items } from "../../data/itemList";
+import items from "../../assets/Data/Products.json";
+import productDetails from "../../assets/Data/ProductsDetails.json";
+import { useModal } from "../../hooks/useModal";
+
+type ProductId = keyof typeof productDetails;
+
 function Pannier() {
+  const { openModal } = useModal();
   const quantity = 5;
   const totalusd = 200;
   const totalfc = 20000;
@@ -18,33 +24,43 @@ function Pannier() {
       </div>
 
       <section className="card-conatiner">
-        {items.map((i, k) => (
-          <div key={k} className="card">
-            <div className="card-img">
-              <img src={i.image} alt={i.shortDescription} />
-              <span>{i.condition}</span>
-            </div>
+        {items.map((i, k) => {
+          const productId = i.id as ProductId;
 
-            <div className="name-price">
-              <div className="name">
-                <h1>{i.name}</h1>
-                <p>{i.shortDescription}</p>
-                <p className="pieces">
-                  <span>{quantity}</span> pieces
-                </p>
+          return (
+            <div
+              key={k}
+              className="card"
+              onClick={() => {
+                openModal(productId);
+              }}
+            >
+              <div className="card-img">
+                <img src={i.image} alt={i.shortDescription} />
+                <span>{i.condition}</span>
               </div>
-              <div className="price-delete">
-                <h3>
-                  {quantity * i.price}
-                  {i.currency === "USD" ? "$" : "Fc"}
-                </h3>
-                <button>
-                  <IoTrashBinOutline className="icon" />
-                </button>
+
+              <div className="name-price">
+                <div className="name">
+                  <h1>{i.name}</h1>
+                  <p>{i.shortDescription}</p>
+                  <p className="pieces">
+                    <span>{quantity}</span> pieces
+                  </p>
+                </div>
+                <div className="price-delete">
+                  <h3>
+                    {quantity * i.price}
+                    {i.currency === "USD" ? "$" : "Fc"}
+                  </h3>
+                  <button>
+                    <IoTrashBinOutline className="icon" />
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
     </main>
   );

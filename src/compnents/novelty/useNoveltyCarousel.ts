@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { animateHeader, animateArrivals } from "../../animation/noveltyAnim";
 
 interface UseNoveltyCarouselProps {
-  items: Array<{ id: number; [key: string]: unknown }>;
+  items: Array<{ id: string; [key: string]: unknown }>;
   itemsPerPage?: number;
 }
 
@@ -64,7 +64,7 @@ export const useNoveltyCarousel = ({
     }
   };
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     const container = containerRef.current;
     if (!container) return;
 
@@ -85,7 +85,7 @@ export const useNoveltyCarousel = ({
       // Mobile/Tablet: update based on individual items
       setCurrentItemIndex(Math.min(currentIndex, items.length - 1));
     }
-  };
+  }, [isLaptop, ITEMS_PER_PAGE, items.length]);
 
   useLayoutEffect(() => {
     const cleanups: (() => void)[] = [];
@@ -115,7 +115,7 @@ export const useNoveltyCarousel = ({
       window.removeEventListener("resize", handleResize);
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [isLaptop, items.length]);
+  }, [handleScroll, isLaptop, items.length]);
 
   return {
     titleRef,

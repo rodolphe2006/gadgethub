@@ -1,0 +1,62 @@
+[
+  {
+    "id": "esp32-devkit-v1",
+    "name": "ESP32 DevKit V1",
+    "image": "https://placehold.co/600x600?text=ESP32+DevKit",
+    "shortDescription": "Carte Wi-Fi et Bluetooth pour vos projets IoT.",
+    "price": 12.5,
+    "currency": "USD",
+    "condition": "Neuf",
+    "category": "Microcontrôleurs"
+  },
+  {
+    "id": "arduino-uno-r3",
+    "name": "Arduino Uno R3",
+    "image": "https://placehold.co/600x600?text=Arduino+Uno",
+    "shortDescription": "La carte idéale pour apprendre l'électronique.",
+    "price": 15,
+    "currency": "USD",
+    "condition": "Neuf",
+    "category": "Microcontrôleurs"
+  },
+  {
+    "id": "fer-a-souder-60w",
+    "name": "Fer à souder 60W",
+    "image": "https://placehold.co/600x600?text=Fer+%C3%A0+souder",
+    "shortDescription": "Fer à souder précis avec chauffe rapide.",
+    "price": 9.99,
+    "currency": "USD",
+    "condition": "Neuf",
+    "category": "Outils"
+  },
+  {
+    "id": "alimentation-12v-5a",
+    "name": "Alimentation 12V 5A",
+    "image": "https://placehold.co/600x600?text=Alimentation+12V",
+    "shortDescription": "Bloc d'alimentation stable et fiable.",
+    "price": 11,
+    "currency": "USD",
+    "condition": "Neuf",
+    "category": "Alimentation"
+  },
+  {
+    "id": "multimetre-numerique",
+    "name": "Multimètre numérique",
+    "image": "https://placehold.co/600x600?text=Multim%C3%A8tre",
+    "shortDescription": "Mesurez tension, courant et résistance.",
+    "price": 15000,
+    "currency": "Fc",
+    "condition": "Occasion",
+    "category": "Outils"
+  },
+  {
+    "id": "kit-arduino-debutant",
+    "name": "Kit Arduino Débutant",
+    "image": "https://placehold.co/600x600?text=Kit+Arduino",
+    "shortDescription": "Kit complet pour apprendre l'électronique.",
+    "price": 28,
+    "currency": "USD",
+    "condition": "Neuf",
+    "category": "Kits électroniques"
+  }
+]

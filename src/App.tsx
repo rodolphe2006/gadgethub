@@ -4,16 +4,21 @@ import Boutique from "./Pages/boutique/Boutique";
 import About from "./Pages/about/About";
 import Pannier from "./Pages/pannier/Pannier";
 import NavbarLayout from "./compnents/NavbarLayout";
+import Modal from "./compnents/Modal/Modal";
+
 function App() {
   return (
-    <NavbarLayout>
-      <Routes>
-        <Route index element={<Boutique />} />
-        <Route path="/Authentication" element={<Authentication />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/Pannier" element={<Pannier />} />
-      </Routes>
-    </NavbarLayout>
+    <>
+      <Modal />
+      <NavbarLayout>
+        <Routes>
+          <Route index element={<Boutique />} />
+          <Route path="/Authentication" element={<Authentication />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/Pannier" element={<Pannier />} />
+        </Routes>
+      </NavbarLayout>
+    </>
   );
 }
 
