@@ -5,10 +5,12 @@ import About from "./Pages/about/About";
 import Pannier from "./Pages/pannier/Pannier";
 import NavbarLayout from "./compnents/NavbarLayout";
 import Modal from "./compnents/Modal/Modal";
+import Notification from "./compnents/notification/Notification";
 
 function App() {
   return (
     <>
+      <Notification />
       <Modal />
       <NavbarLayout>
         <Routes>

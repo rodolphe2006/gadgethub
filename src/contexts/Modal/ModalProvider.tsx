@@ -1,7 +1,7 @@
 import { ModalContext } from "./ModalContext";
 import { useState } from "react";
 
-import productDetails from "../assets/Data/ProductsDetails.json";
+import productDetails from "../../assets/Data/ProductsDetails.json";
 type ProductId = keyof typeof productDetails;
 
 export default function ModalProvider({
