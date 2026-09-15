@@ -5,7 +5,7 @@ export function useModal() {
   const context = useContext(ModalContext);
 
   if (!context) {
-    throw new Error("useTheme must be used inside ThemeProvider");
+    throw new Error("useModal must be used inside ModalProvider");
   }
   return context;
 }
