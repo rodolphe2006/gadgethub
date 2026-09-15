@@ -1,11 +1,6 @@
 import { db } from "./firebase";
-import { doc, setDoc, Timestamp } from "firebase/firestore";
-
-interface UserType {
-  name: string;
-  phone: string;
-  createdAt: Timestamp;
-}
+import { doc, setDoc } from "firebase/firestore";
+import type { UserType } from "../types/userType";
 
 async function saveUserInfo(uid: string, data: UserType) {
   try {

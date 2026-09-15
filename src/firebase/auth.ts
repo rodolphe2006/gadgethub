@@ -5,23 +5,52 @@ import {
   signOut,
 } from "firebase/auth";
 import { auth } from "./firebase";
+import saveUserInfo from "./saveUserInfo";
 
-export async function registerUser(email: string, password: string) {
-  try {
-    if (email && password) {
-      const result = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password,
-      );
+import type { UserType } from "../types/userType";
 
-      return { result, status: true };
-    }
-    return { msg: "missing password or mail", status: false };
-  } catch (error) {
-    return { error, status: false };
+export async function registerUser(
+  email: string,
+  password: string,
+  data: UserType,
+) {
+  if (!email || !password) {
+    return { msg: "Email and password are required.", status: false };
   }
-}
+
+  try {
+    
+    // Create Authentication account
+
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password,
+    );
+    try {
+      // Save Firestore profile
+      await saveUserInfo(credential.user.uid, data);
+
+      return {
+        status: true,
+        user: credential.user,
+      };
+    } catch (error) {
+      // Roll back Authentication if Firestore fails
+      await credential.user.delete();
+
+      throw error;
+    }
+  } catch (error) {
+    return {
+      status: false,
+      message: error instanceof Error ? error.message : "Unknown error",
+    };
+  }
+} 
+
+/////////////////////////////////////////////////
+
 export async function loginUser(email: string, password: string) {
   try {
     if (email && password) {
@@ -35,6 +64,8 @@ export async function loginUser(email: string, password: string) {
   }
 }
 
+/////////////////////////////////////////////////////
+
 export async function resetPassword(email: string) {
   try {
     if (email) {
@@ -47,6 +78,8 @@ export async function resetPassword(email: string) {
     return { error, status: false };
   }
 }
+
+/////////////////////////////////////////////////////
 
 export async function logout() {
   try {

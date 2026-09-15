@@ -1,7 +1,7 @@
-import type { User } from "firebase/auth";
 import { createContext } from "react";
+import type { UserType } from "../../types/userType";
 interface AuthContextType {
-  user: User | null;
+  user: UserType | null;
   loading: boolean | null;
 }
 
