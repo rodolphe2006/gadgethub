@@ -2,19 +2,41 @@ import { MdPassword } from "react-icons/md";
 import { FaUserCircle, FaPhoneAlt } from "react-icons/fa";
 import { IoMailSharp } from "react-icons/io5";
 import "./input.css";
+
 type Props = {
   type: "password" | "mail" | "name" | "tel";
+  name: string;
+  value: string;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-function Input(props: Props) {
+function Input({ type, name, value, onChange }: Props) {
+  const inputType =
+    type === "password"
+      ? "password"
+      : type === "mail"
+        ? "email"
+        : type === "tel"
+          ? "tel"
+          : "text";
+
+  const placeholder =
+    type === "password"
+      ? "Mot de passe"
+      : type === "mail"
+        ? "Mail"
+        : type === "tel"
+          ? "Téléphone"
+          : "Nom d'utilisateur";
+
   return (
     <div className="input">
       <div className="icon">
-        {props.type === "password" ? (
+        {type === "password" ? (
           <MdPassword />
-        ) : props.type === "mail" ? (
+        ) : type === "mail" ? (
           <IoMailSharp />
-        ) : props.type === "name" ? (
+        ) : type === "name" ? (
           <FaUserCircle />
         ) : (
           <FaPhoneAlt />
@@ -22,14 +44,11 @@ function Input(props: Props) {
       </div>
 
       <input
-        type={props.type}
-        placeholder={
-          props.type === "password"
-            ? "Mot de passe"
-            : props.type === "mail"
-              ? "Mail"
-              : "Nom d'utilisateur"
-        }
+        type={inputType}
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
         required
       />
     </div>

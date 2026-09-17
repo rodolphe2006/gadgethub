@@ -1,34 +1,55 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useNotification from "../../hooks/useNotification.ts";
 import "./notification.css";
+import { MdError } from "react-icons/md";
+import { FaCircleCheck } from "react-icons/fa6";
 
 function Notification() {
   const { message, status, display, setDisplay } = useNotification();
+  const [isVisible, setIsVisible] = useState(display);
 
   useEffect(() => {
     if (!display) {
+      setIsVisible(false);
       return;
     }
 
+    setIsVisible(true);
+
     const timeout = setTimeout(() => {
-      setDisplay(false);
-    }, 7000);
+      setIsVisible(false);
+      setTimeout(() => setDisplay(false), 300);
+    }, 3000);
 
     return () => clearTimeout(timeout);
   }, [display, setDisplay]);
 
-  if (!display || !message) {
+  if ((!display && !isVisible) || !message) {
     return null;
   }
 
   return (
     <div
-      className={`notification ${status ?? "success"}`}
+      className={`notification ${status === "success" ? "success" : "error"} ${
+        isVisible ? "visible" : "hidden"
+      }`}
       role="status"
       aria-live="polite"
-      onClick={() => setDisplay(false)}
+      onClick={() => {
+        setIsVisible(false);
+        setTimeout(() => setDisplay(false), 300);
+      }}
     >
-      <span>{message} papapapapap</span>
+      {status === "error" ? (
+        <MdError className="notif-icon" />
+      ) : (
+        <FaCircleCheck className="notif-icon" />
+      )}
+
+      <div className="notif-container">
+        <h1>{message.h1}</h1>
+        <p>{message.p}</p>
+      </div>
     </div>
   );
 }

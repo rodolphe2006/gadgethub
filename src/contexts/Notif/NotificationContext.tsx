@@ -1,8 +1,13 @@
 import { createContext, type SetStateAction } from "react";
 
+export type MessageType = {
+  h1: string;
+  p: string;
+};
+
 export interface NotifType {
-  message: string | null;
-  setMessage: React.Dispatch<SetStateAction<string | null>>;
+  message: MessageType;
+  setMessage: React.Dispatch<SetStateAction<MessageType>>;
   status: "success" | "error" | null;
   setStatus: React.Dispatch<SetStateAction<"success" | "error" | null>>;
   display: boolean;
