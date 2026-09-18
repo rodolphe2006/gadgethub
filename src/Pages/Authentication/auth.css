@@ -93,6 +93,9 @@
   transform: scale(1.05) translateY(-4px);
   transition: transform 0.3s ease;
 }
+.auth-content form button:disabled {
+  cursor: wait;
+}
 .google-btn {
   width: 45%;
   background-color: var(--dark-color);

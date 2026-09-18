@@ -5,11 +5,11 @@ async function getUserInfo(uid: string) {
   if (!uid) return;
 
   try {
-    const userReference = doc(db, "users", uid);
+    const userReference = doc(db, "Gadgethub", "data", "users", uid);
 
     const snapshot = await getDoc(userReference);
 
-    if (!snapshot) {
+    if (!snapshot.exists()) {
       return {
         status: false,
         data: null,

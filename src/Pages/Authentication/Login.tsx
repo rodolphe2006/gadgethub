@@ -1,7 +1,10 @@
 import { useState } from "react";
+import useNotification from "../../hooks/useNotification.ts";
 import Input from "../../compnents/input/Input";
 import { FaGoogle } from "react-icons/fa6";
 import { handleLoginSubmit } from "../../utils/handleLoginSubmit.ts";
+import { getAuthErrorMessage } from "../../utils/authNotification.ts";
+import LoadingDots from "../../compnents/loading/LoadingDots";
 
 type LoginProps = {
   onCreateAccount: () => void;
@@ -12,11 +15,33 @@ const fields = ["mail", "password"] as const;
 
 function Login({ onCreateAccount, onForgotPassword }: LoginProps) {
   const [form, setForm] = useState({ email: "", password: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const notification = useNotification();
 
   async function handleRegisterUser(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
 
-    await handleLoginSubmit(form, (message) => alert(message));
+    setIsSubmitting(true);
+
+    try {
+      const result = await handleLoginSubmit(form);
+
+      notification.setDisplay(true);
+      notification.setStatus(result.status ? "success" : "error");
+      notification.setMessage({
+        h1: result.status ? "Connexion réussie" : "Connexion impossible",
+        p: result.status
+          ? "Vous êtes maintenant connecté à votre compte."
+          : getAuthErrorMessage(
+              result,
+              "Impossible de vous connecter. Veuillez réessayer.",
+            ),
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,7 +70,13 @@ function Login({ onCreateAccount, onForgotPassword }: LoginProps) {
               onChange={handleChange}
             />
           ))}
-          <button type="submit"> Se connecter </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
+            {isSubmitting ? <LoadingDots /> : " Se connecter "}
+          </button>
         </form>
         <button onClick={onForgotPassword} className="forgot-password">
           Mot de passe oublié ?{" "}

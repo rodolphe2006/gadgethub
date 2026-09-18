@@ -1,15 +1,16 @@
 import { loginUser } from "../firebase/auth";
 import { validateLoginForm, type LoginFormValues } from "./authValidation";
 
-export async function handleLoginSubmit(
-  form: LoginFormValues,
-  notify: (message: string) => void,
-) {
+export async function handleLoginSubmit(form: LoginFormValues) {
   const validation = validateLoginForm(form);
 
   if (!validation.success) {
-    notify(validation.error.issues.map((issue) => issue.message).join("\n"));
-    return false;
+    return {
+      status: false,
+      msg:
+        validation.error.issues[0]?.message ||
+        "Veuillez vérifier les informations saisies.",
+    };
   }
 
   const result = await loginUser(
@@ -18,14 +19,8 @@ export async function handleLoginSubmit(
   );
 
   if (!result.status) {
-    const message =
-      result.error instanceof Error
-        ? result.error.message
-        : "Impossible de se connecter pour le moment.";
-    notify(message);
-    return false;
+    return result;
   }
 
-  notify("Connexion réussie !");
-  return true;
+  return result;
 }

@@ -4,7 +4,7 @@ import type { UserType } from "../types/userType";
 
 async function saveUserInfo(uid: string, data: UserType) {
   try {
-    const userRef = doc(db, "users", uid);
+    const userRef = doc(db, "Gadgethub", "data", "users", uid);
     const result = await setDoc(userRef, data);
 
     return { status: true, message: result };

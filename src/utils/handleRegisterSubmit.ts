@@ -5,15 +5,16 @@ import {
   type RegisterFormValues,
 } from "./authValidation";
 
-export async function handleRegisterSubmit(
-  form: RegisterFormValues,
-  notify: (message: string) => void,
-) {
+export async function handleRegisterSubmit(form: RegisterFormValues) {
   const parsed = validateRegisterForm(form);
 
   if (!parsed.success) {
-    notify(parsed.error.issues.map((issue) => issue.message).join("\n"));
-    return false;
+    return {
+      status: false,
+      msg:
+        parsed.error.issues[0]?.message ||
+        "Veuillez vérifier les informations saisies.",
+    };
   }
 
   const result = await registerUser(parsed.data.email, parsed.data.password, {
@@ -25,10 +26,8 @@ export async function handleRegisterSubmit(
   });
 
   if (!result.status) {
-    notify(result.message ?? "Une erreur est survenue pendant l'inscription.");
-    return false;
+    return result;
   }
 
-  notify("Compte créé avec succès !");
-  return true;
+  return result;
 }

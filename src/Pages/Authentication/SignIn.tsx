@@ -2,6 +2,9 @@ import { useState } from "react";
 import Input from "../../compnents/input/Input";
 import { FaGoogle } from "react-icons/fa6";
 import { handleRegisterSubmit } from "../../utils/handleRegisterSubmit.ts";
+import useNotification from "../../hooks/useNotification.ts";
+import { getAuthErrorMessage } from "../../utils/authNotification.ts";
+import LoadingDots from "../../compnents/loading/LoadingDots";
 
 type SignInProps = {
   onLogin: () => void;
@@ -16,6 +19,8 @@ function SignIn({ onLogin }: SignInProps) {
     phone: "",
     password: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const notification = useNotification();
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -28,11 +33,30 @@ function SignIn({ onLogin }: SignInProps) {
 
   async function handleRegisterUser(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
 
-    const ok = await handleRegisterSubmit(form, (message) => alert(message));
+    setIsSubmitting(true);
 
-    if (ok) {
-      onLogin();
+    try {
+      const result = await handleRegisterSubmit(form);
+
+      notification.setDisplay(true);
+      notification.setStatus(result.status ? "success" : "error");
+      notification.setMessage({
+        h1: result.status ? "Compte créé" : "Création impossible",
+        p: result.status
+          ? "Votre compte a été créé avec succès."
+          : getAuthErrorMessage(
+              result,
+              "Impossible de créer votre compte. Veuillez réessayer.",
+            ),
+      });
+
+      if (result.status) {
+        onLogin();
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -63,7 +87,9 @@ function SignIn({ onLogin }: SignInProps) {
           />
         ))}
 
-        <button type="submit">Créer un compte </button>
+        <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+          {isSubmitting ? <LoadingDots /> : "Créer un compte "}
+        </button>
       </form>
 
       <button className="google-btn">

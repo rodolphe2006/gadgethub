@@ -3,7 +3,7 @@ import { userSchema } from "../validation/userSchema";
 
 export const loginSchema = z.object({
   email: z.string().trim().email("L'adresse e-mail n'est pas valide"),
-  password: z.string().min(1, "Le mot de passe est requis"),
+  password: z.string().min(1, "Le mot de passe n'est pas valide"),
 });
 
 export const forgotPasswordSchema = z.object({

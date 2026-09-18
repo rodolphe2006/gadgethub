@@ -19,7 +19,6 @@ export async function registerUser(
   }
 
   try {
-    
     // Create Authentication account
 
     const credential = await createUserWithEmailAndPassword(
@@ -29,7 +28,18 @@ export async function registerUser(
     );
     try {
       // Save Firestore profile
-      await saveUserInfo(credential.user.uid, data);
+      const saveResult = await saveUserInfo(credential.user.uid, {
+        ...data,
+        id: credential.user.uid,
+      });
+
+      if (!saveResult.status) {
+        throw new Error(
+          typeof saveResult.message === "string"
+            ? saveResult.message
+            : "Impossible d'enregistrer le profil utilisateur.",
+        );
+      }
 
       return {
         status: true,
@@ -47,7 +57,7 @@ export async function registerUser(
       message: error instanceof Error ? error.message : "Unknown error",
     };
   }
-} 
+}
 
 /////////////////////////////////////////////////
 
