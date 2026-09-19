@@ -10,6 +10,8 @@ import useAuth from "../../hooks/useAuth";
 import useNotification from "../../hooks/useNotification";
 import addToCart from "../../firebase/addToCart";
 import LoadingDots from "../loading/LoadingDots";
+import { sendWhatsAppOrder } from "../../hooks/useWhatsapp";
+import createOrder from "../../firebase/createOder";
 
 function Modal() {
   const { open, closeModal, id } = useModal();
@@ -17,11 +19,12 @@ function Modal() {
   const { user } = useAuth();
   const notification = useNotification();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [isOrdering, setIsOrdering] = useState(false);
 
   const details = id ? item[id] : null;
 
   // Product actions require an account before they can affect the cart/order flow.
-  const handleProtectedAction = () => {
+  const handleOrder = async () => {
     if (!user) {
       notification.setStatus("info");
       notification.setMessage({
@@ -34,7 +37,40 @@ function Modal() {
       return;
     }
 
-    alert("Cette fonctionnalité sera bientôt disponible.");
+    if (!details || !id || isOrdering) return;
+
+    setIsOrdering(true);
+
+    try {
+      const orderProduct = {
+        id,
+        name: details.name,
+        price: details.price,
+        currency: details.currency,
+        quantity: 1,
+      };
+      const result = await createOrder(user.id, [orderProduct]);
+
+      if (!result.success) {
+        notification.setStatus("error");
+        notification.setMessage({
+          h1: "Commande impossible",
+          p: "Votre commande n’a pas pu être enregistrée. Veuillez réessayer.",
+        });
+        notification.setDisplay(true);
+        return;
+      }
+
+      sendWhatsAppOrder([orderProduct]);
+      notification.setStatus("info");
+      notification.setMessage({
+        h1: "Demande envoyée",
+        p: "Votre commande a été enregistrée. Notre équipe vous répondra dans les plus brefs délais.",
+      });
+      notification.setDisplay(true);
+    } finally {
+      setIsOrdering(false);
+    }
   };
 
   async function handleAddToCart() {
@@ -131,9 +167,20 @@ function Modal() {
                 <TiShoppingCart className="actions-icon" />
               )}
             </button>
-            <button className="order" onClick={handleProtectedAction}>
-              Commander
-              <MdArrowForwardIos className="actions-icon" />
+            <button
+              className="order"
+              onClick={handleOrder}
+              disabled={isOrdering}
+              aria-busy={isOrdering}
+            >
+              {isOrdering ? (
+                <LoadingDots label="Envoi de la commande en cours" />
+              ) : (
+                <>
+                  Commander
+                  <MdArrowForwardIos className="actions-icon" />
+                </>
+              )}
             </button>
           </div>
         </div>
