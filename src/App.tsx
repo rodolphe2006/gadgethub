@@ -17,6 +17,7 @@ function App() {
           <Route index element={<Boutique />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/Authentication" element={<Authentication />} />
+
           <Route path="/about" element={<About />} />
           <Route path="/Pannier" element={<Pannier />} />
         </Routes>
