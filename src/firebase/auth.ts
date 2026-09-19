@@ -2,12 +2,14 @@ import {
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
 } from "firebase/auth";
-import { auth } from "./firebase";
+import { auth, googleProvider } from "./firebase";
 import saveUserInfo from "./saveUserInfo";
 
 import type { UserType } from "../types/userType";
+import { Timestamp } from "firebase/firestore";
 
 export async function registerUser(
   email: string,
@@ -84,6 +86,33 @@ export async function resetPassword(email: string) {
       return { result, status: true };
     }
     return { msg: "missing password or mail", status: false };
+  } catch (error) {
+    return { error, status: false };
+  }
+}
+
+/////////////////////////////////////////////////////
+export async function signInWithGoogle() {
+  try {
+    const result = await signInWithPopup(auth, googleProvider);
+
+    if (result.user) {
+      try {
+        const user = result.user;
+
+        await saveUserInfo(user.uid, {
+          id: user.uid,
+          name: user.displayName ?? "Utilisateur",
+          role: "customer",
+          phone: user.phoneNumber,
+          createdAt: Timestamp.now(),
+        });
+      } catch (error) {
+        return { error, status: false };
+      }
+    }
+
+    return { result, status: true };
   } catch (error) {
     return { error, status: false };
   }

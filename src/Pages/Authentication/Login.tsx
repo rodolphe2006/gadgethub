@@ -1,10 +1,10 @@
 import { useState } from "react";
 import useNotification from "../../hooks/useNotification.ts";
 import Input from "../../compnents/input/Input";
-import { FaGoogle } from "react-icons/fa6";
 import { handleLoginSubmit } from "../../utils/handleLoginSubmit.ts";
 import { getAuthErrorMessage } from "../../utils/authNotification.ts";
 import LoadingDots from "../../compnents/loading/LoadingDots";
+import GoogleSignInButton from "../../compnents/googleSignIn/GoogleSignInButton";
 
 type LoginProps = {
   onCreateAccount: () => void;
@@ -82,10 +82,7 @@ function Login({ onCreateAccount, onForgotPassword }: LoginProps) {
           Mot de passe oublié ?{" "}
         </button>
 
-        <button className="google-btn">
-          <FaGoogle className="google-icon" />
-          Continuer avec Google
-        </button>
+        <GoogleSignInButton />
         <div>
           {" "}
           <p className="create">

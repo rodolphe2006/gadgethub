@@ -4,8 +4,9 @@ import "./Navbar.css";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
 import logo from "../../assets/Gadgethub.png";
-import { FaUser, FaBookOpen } from "react-icons/fa";
+import { FaUser, FaUserCircle, FaBookOpen } from "react-icons/fa";
 import { TiShoppingCart } from "react-icons/ti";
+import useAuth from "../../hooks/useAuth";
 
 import SearchBar from "../searchContainer/searchbar/SearchBar";
 const actions = [
@@ -25,6 +26,10 @@ export default function Navbar({
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const visibleActions = user
+    ? actions.filter((action) => action.name !== "Compte")
+    : actions;
 
   useEffect(() => {
     const handleScroll = () =>
@@ -68,7 +73,16 @@ export default function Navbar({
         >
           <div className="menu-container">
             <div className="profil-cart ">
-              {actions.map((a, index) => (
+              {user && (
+                <button
+                  onClick={() =>
+                    alert("La page profil sera bientôt disponible.")
+                  }
+                >
+                  <FaUserCircle className="icon" /> Profil
+                </button>
+              )}
+              {visibleActions.map((a, index) => (
                 <button key={index} onClick={() => navigate(a.to)}>
                   {a.icon} {a.name}
                 </button>
@@ -82,7 +96,16 @@ export default function Navbar({
         {!hideSearch && <SearchBar type={"text"} />}
         <div className="pc-menu">
           <div className="profil-cart">
-            {actions.map((a, index) => (
+            {user && (
+              <button
+                aria-label="Profil"
+                title="Profil"
+                onClick={() => alert("La page profil sera bientôt disponible.")}
+              >
+                <FaUserCircle className="icon" />
+              </button>
+            )}
+            {visibleActions.map((a, index) => (
               <button key={index} onClick={() => navigate(a.to)}>
                 {a.icon}
               </button>

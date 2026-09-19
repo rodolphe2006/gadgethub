@@ -1,10 +1,10 @@
 import { useState } from "react";
 import Input from "../../compnents/input/Input";
-import { FaGoogle } from "react-icons/fa6";
 import { handleRegisterSubmit } from "../../utils/handleRegisterSubmit.ts";
 import useNotification from "../../hooks/useNotification.ts";
 import { getAuthErrorMessage } from "../../utils/authNotification.ts";
 import LoadingDots from "../../compnents/loading/LoadingDots";
+import GoogleSignInButton from "../../compnents/googleSignIn/GoogleSignInButton";
 
 type SignInProps = {
   onLogin: () => void;
@@ -92,10 +92,7 @@ function SignIn({ onLogin }: SignInProps) {
         </button>
       </form>
 
-      <button className="google-btn">
-        <FaGoogle className="google-icon" />
-        Continuer avec Google
-      </button>
+      <GoogleSignInButton />
 
       <p className="create">
         Déjà un compte ? <button onClick={onLogin}> Se connecter </button>

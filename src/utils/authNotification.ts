@@ -17,6 +17,14 @@ const errorMessages: Record<string, string> = {
   "auth/too-many-requests": "Trop de tentatives. Veuillez réessayer plus tard.",
   "auth/network-request-failed":
     "La connexion a échoué. Vérifiez votre accès à Internet.",
+  "auth/popup-closed-by-user":
+    "La fenêtre Google a été fermée avant la connexion.",
+  "auth/popup-blocked":
+    "La fenêtre de connexion Google a été bloquée par le navigateur.",
+  "auth/unauthorized-domain":
+    "Ce domaine n'est pas autorisé pour la connexion Google.",
+  "auth/account-exists-with-different-credential":
+    "Cette adresse e-mail est déjà associée à un autre mode de connexion.",
 };
 
 export function getAuthErrorMessage(
@@ -29,10 +37,17 @@ export function getAuthErrorMessage(
       ? String(error.code)
       : undefined;
 
-  return (
-    (code && errorMessages[code]) ||
-    result.msg ||
-    (result.message && !result.message.startsWith("Firebase:")) ||
-    fallback
-  );
+  if (code && errorMessages[code]) {
+    return errorMessages[code];
+  }
+
+  if (result.msg) {
+    return result.msg;
+  }
+
+  if (result.message && !result.message.startsWith("Firebase:")) {
+    return result.message;
+  }
+
+  return fallback;
 }

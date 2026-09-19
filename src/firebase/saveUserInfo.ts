@@ -1,11 +1,17 @@
 import { db } from "./firebase";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc } from "firebase/firestore";
 import type { UserType } from "../types/userType";
 
 async function saveUserInfo(uid: string, data: UserType) {
   try {
     const userRef = doc(db, "Gadgethub", "data", "users", uid);
-    const result = await setDoc(userRef, data);
+
+    const userSnap = await getDoc(userRef);
+    let result;
+    if (!userSnap.exists()) {
+      result = await setDoc(userRef, data);
+      return { status: true, message: result };
+    }
 
     return { status: true, message: result };
   } catch (error) {
