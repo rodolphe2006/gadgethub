@@ -1,5 +1,5 @@
 import "./itemGrid.css";
-import { useRef, useLayoutEffect } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import { animateCards } from "../../animation/animateCard";
 import { useModal } from "../../hooks/useModal";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +7,8 @@ import { TiShoppingCart } from "react-icons/ti";
 import useAuth from "../../hooks/useAuth";
 import useNotification from "../../hooks/useNotification";
 import { useProducts } from "../../contexts/Products/useProducts";
-
+import addToCart from "../../firebase/addToCart";
+import LoadingDots from "../loading/LoadingDots";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 type ProductId = keyof typeof productDetails;
 
@@ -17,6 +18,7 @@ function ItemGrid() {
   const { user } = useAuth();
   const notification = useNotification();
   const { filteredProducts } = useProducts();
+  const [addingProductId, setAddingProductId] = useState<string | null>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (cardsRef.current) {
@@ -24,7 +26,10 @@ function ItemGrid() {
     }
   }, []);
 
-  const handleAddToCart = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleAddToCart = async (
+    event: React.MouseEvent<HTMLButtonElement>,
+    id: string,
+  ) => {
     event.stopPropagation();
 
     // Keep card clicks separate from the protected add-to-cart action.
@@ -38,8 +43,24 @@ function ItemGrid() {
       navigate("/Authentication");
       return;
     }
+    if (!user.id) return;
 
-    alert("Article ajouté au panier.");
+    setAddingProductId(id);
+
+    try {
+      const result = await addToCart(user.id, id);
+
+      notification.setStatus(result.success ? "success" : "error");
+      notification.setMessage({
+        h1: result.success ? "Panier mis à jour" : "Ajout impossible",
+        p: result.success
+          ? (result.message ?? "L’article est disponible dans votre panier.")
+          : "Impossible d’ajouter cet article. Veuillez réessayer.",
+      });
+      notification.setDisplay(true);
+    } finally {
+      setAddingProductId(null);
+    }
   };
 
   // Render the context's already-filtered list instead of fetching product data locally.
@@ -70,9 +91,15 @@ function ItemGrid() {
               type="button"
               aria-label="Ajouter au panier"
               title="Ajouter au panier"
-              onClick={handleAddToCart}
+              disabled={addingProductId === i.id}
+              aria-busy={addingProductId === i.id}
+              onClick={(event) => handleAddToCart(event, i.id)}
             >
-              <TiShoppingCart className="cart-icon" />
+              {addingProductId === i.id ? (
+                <LoadingDots label="Ajout au panier en cours" />
+              ) : (
+                <TiShoppingCart className="cart-icon" />
+              )}
             </button>
           </div>
         </div>

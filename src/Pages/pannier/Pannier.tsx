@@ -1,27 +1,44 @@
 import "./pannier.css";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { IoTrashBinOutline } from "react-icons/io5";
-import { FaChevronRight } from "react-icons/fa";
-import items from "../../assets/Data/Products.json";
-import productDetails from "../../assets/Data/ProductsDetails.json";
 import { useModal } from "../../hooks/useModal";
 import { useNavigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import useNotification from "../../hooks/useNotification";
+import getCartItems from "../../firebase/getCartItems";
+import items from "../../assets/Data/Products.json";
+import productDetails from "../../assets/Data/ProductsDetails.json";
 
 type ProductId = keyof typeof productDetails;
 
 function Pannier() {
   const { openModal } = useModal();
+  const [products, setProducts] = useState<typeof items>([]);
   const navigate = useNavigate();
+
   const { user, loading } = useAuth();
   const notification = useNotification();
-  const quantity = 5;
-  const totalusd = 200;
-  const totalfc = 20000;
 
-  // The cart is private, including when its URL is opened directly.
+  const quantity = 5;
+
   useEffect(() => {
+    async function handleGetItems() {
+      if (!user) return [];
+
+      const response = await getCartItems(user.id);
+
+      if (!response.success || !response.items) {
+        return [];
+      }
+
+      return items.filter((product) => response.items.includes(product.id));
+    }
+
+    async function loadCart() {
+      const cartProducts = await handleGetItems();
+      setProducts(cartProducts);
+    }
+
     if (!loading && !user) {
       notification.setStatus("info");
       notification.setMessage({
@@ -29,70 +46,55 @@ function Pannier() {
         p: "Veuillez vous connecter pour accéder à votre panier.",
       });
       notification.setDisplay(true);
+
       navigate("/Authentication", { replace: true });
+      return;
     }
-  }, [loading, navigate, notification, user]);
+
+    if (user) {
+      loadCart();
+    }
+  }, [loading, user, navigate, notification]);
 
   if (loading || !user) {
     return null;
   }
 
-  const handleOrder = () => {
-    if (!user) {
-      notification.setStatus("info");
-      notification.setMessage({
-        h1: "Connexion requise",
-        p: "Veuillez vous connecter pour finaliser votre commande.",
-      });
-      notification.setDisplay(true);
-      navigate("/Authentication");
-      return;
-    }
-
-    alert("La commande sera bientôt disponible.");
-  };
-
   return (
     <main className="pannier">
-      <div className="commander">
-        <h1>
-          Total | <span>{totalusd}$ </span> et <span>{totalfc}Fc</span>
-        </h1>
-        <button onClick={handleOrder}>
-          Commander <FaChevronRight />
-        </button>
-      </div>
-
-      <section className="card-conatiner">
-        {items.map((i, k) => {
-          const productId = i.id as ProductId;
+      <section className="card-container">
+        {products.map((product, index) => {
+          const productId = product.id as ProductId;
 
           return (
             <div
-              key={k}
+              key={index}
               className="card"
-              onClick={() => {
-                openModal(productId);
-              }}
+              onClick={() => openModal(productId)}
             >
               <div className="card-img">
-                <img src={i.image} alt={i.shortDescription} />
-                <span>{i.condition}</span>
+                <img src={product.image} alt={product.shortDescription} />
+
+                <span>{product.condition}</span>
               </div>
 
               <div className="name-price">
                 <div className="name">
-                  <h1>{i.name}</h1>
-                  <p>{i.shortDescription}</p>
+                  <h1>{product.name}</h1>
+
+                  <p>{product.shortDescription}</p>
+
                   <p className="pieces">
                     <span>{quantity}</span> pieces
                   </p>
                 </div>
+
                 <div className="price-delete">
                   <h3>
-                    {quantity * i.price}
-                    {i.currency === "USD" ? "$" : "Fc"}
+                    {quantity * product.price}
+                    {product.currency === "USD" ? "$" : "Fc"}
                   </h3>
+
                   <button>
                     <IoTrashBinOutline className="icon" />
                   </button>

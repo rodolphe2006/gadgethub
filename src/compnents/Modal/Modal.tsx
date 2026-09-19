@@ -1,4 +1,5 @@
 import "./modal.css";
+import { useState } from "react";
 import { useModal } from "../../hooks/useModal";
 import item from "../../assets/Data/ProductsDetails.json";
 import { TiShoppingCart } from "react-icons/ti";
@@ -7,12 +8,15 @@ import { IoMdClose } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import useNotification from "../../hooks/useNotification";
+import addToCart from "../../firebase/addToCart";
+import LoadingDots from "../loading/LoadingDots";
 
 function Modal() {
   const { open, closeModal, id } = useModal();
   const navigate = useNavigate();
   const { user } = useAuth();
   const notification = useNotification();
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
 
   const details = id ? item[id] : null;
 
@@ -32,6 +36,39 @@ function Modal() {
 
     alert("Cette fonctionnalité sera bientôt disponible.");
   };
+
+  async function handleAddToCart() {
+    if (!user) {
+      notification.setStatus("info");
+      notification.setMessage({
+        h1: "Connexion requise",
+        p: "Veuillez vous connecter pour ajouter cet article à votre panier.",
+      });
+      notification.setDisplay(true);
+      closeModal();
+      navigate("/Authentication");
+      return;
+    }
+
+    if (!details || !id || isAddingToCart) return;
+
+    setIsAddingToCart(true);
+
+    try {
+      const result = await addToCart(user.id, id);
+
+      notification.setStatus(result.success ? "success" : "error");
+      notification.setMessage({
+        h1: result.success ? "Panier mis à jour" : "Ajout impossible",
+        p: result.success
+          ? (result.message ?? "L’article est disponible dans votre panier.")
+          : "Impossible d’ajouter cet article. Veuillez réessayer.",
+      });
+      notification.setDisplay(true);
+    } finally {
+      setIsAddingToCart(false);
+    }
+  }
 
   if (!open || !details) {
     return (
@@ -80,8 +117,19 @@ function Modal() {
           </div>
 
           <div className="actions">
-            <button className="to-panier" onClick={handleProtectedAction}>
-              <TiShoppingCart className="actions-icon" />
+            <button
+              className="to-panier"
+              onClick={handleAddToCart}
+              disabled={isAddingToCart}
+              aria-busy={isAddingToCart}
+              aria-label="Ajouter au panier"
+              title="Ajouter au panier"
+            >
+              {isAddingToCart ? (
+                <LoadingDots label="Ajout au panier en cours" />
+              ) : (
+                <TiShoppingCart className="actions-icon" />
+              )}
             </button>
             <button className="order" onClick={handleProtectedAction}>
               Commander
