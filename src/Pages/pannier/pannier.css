@@ -210,7 +210,7 @@
   .card-container {
     width: min(94%, 1180px);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
     align-content: start;
     align-items: start;
     justify-content: center;
@@ -222,13 +222,9 @@
   }
 }
 @media (min-width: 1024px) {
-  .card {
-    min-width: 0;
-  }
 }
 @media (min-width: 1440px) {
   .card-container {
     width: min(90%, 1320px);
-    grid-template-columns: repeat(3, minmax(280px, 1fr));
   }
 }

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import useNotification from "../../hooks/useNotification";
 import getCartItems from "../../firebase/getCartItems";
+import removeFromCart from "../../firebase/removeItem";
 import items from "../../assets/Data/Products.json";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 
@@ -14,6 +15,9 @@ type ProductId = keyof typeof productDetails;
 function Pannier() {
   const { openModal } = useModal();
   const [products, setProducts] = useState<typeof items>([]);
+  const [removingProductId, setRemovingProductId] = useState<string | null>(
+    null,
+  );
   const navigate = useNavigate();
 
   const { user, loading } = useAuth();
@@ -60,15 +64,52 @@ function Pannier() {
     return null;
   }
 
+  async function handleRemoveItem(
+    event: React.MouseEvent<HTMLButtonElement>,
+    productId: string,
+  ) {
+    event.stopPropagation();
+
+    if (!user || removingProductId) return;
+
+    setRemovingProductId(productId);
+
+    try {
+      const result = await removeFromCart(user.id, productId);
+
+      if (!result.success) {
+        notification.setStatus("error");
+        notification.setMessage({
+          h1: "Suppression impossible",
+          p: "Impossible de retirer cet article du panier. Veuillez réessayer.",
+        });
+        notification.setDisplay(true);
+        return;
+      }
+
+      setProducts((currentProducts) =>
+        currentProducts.filter((product) => product.id !== productId),
+      );
+      notification.setStatus("success");
+      notification.setMessage({
+        h1: "Article retiré",
+        p: "L’article a été retiré de votre panier.",
+      });
+      notification.setDisplay(true);
+    } finally {
+      setRemovingProductId(null);
+    }
+  }
+
   return (
     <main className="pannier">
       <section className="card-container">
-        {products.map((product, index) => {
+        {products.map((product) => {
           const productId = product.id as ProductId;
 
           return (
             <div
-              key={index}
+              key={product.id}
               className="card"
               onClick={() => openModal(productId)}
             >
@@ -95,8 +136,19 @@ function Pannier() {
                     {product.currency === "USD" ? "$" : "Fc"}
                   </h3>
 
-                  <button>
-                    <IoTrashBinOutline className="icon" />
+                  <button
+                    type="button"
+                    aria-label={`Retirer ${product.name} du panier`}
+                    title="Retirer du panier"
+                    disabled={removingProductId === product.id}
+                    aria-busy={removingProductId === product.id}
+                    onClick={(event) => handleRemoveItem(event, product.id)}
+                  >
+                    {removingProductId === product.id ? (
+                      "..."
+                    ) : (
+                      <IoTrashBinOutline className="icon" />
+                    )}
                   </button>
                 </div>
               </div>
