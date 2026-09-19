@@ -5,3 +5,8 @@ export type OrderProduct = {
   currency: string;
   quantity: number;
 };
+
+export type OrderCustomer = {
+  name: string | null;
+  phone: string | null;
+};

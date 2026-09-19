@@ -1,8 +1,12 @@
 import { doc, setDoc, collection, Timestamp } from "firebase/firestore";
 import { db } from "./firebase";
-import type { OrderProduct } from "../types/oderType";
+import type { OrderCustomer, OrderProduct } from "../types/oderType";
 
-async function createOrder(userId: string, products: OrderProduct[]) {
+async function createOrder(
+  userId: string,
+  products: OrderProduct[],
+  customer: OrderCustomer,
+) {
   try {
     if (!userId || products.length === 0) {
       return {
@@ -19,6 +23,10 @@ async function createOrder(userId: string, products: OrderProduct[]) {
       orderId: orderRef.id,
 
       customerId: userId,
+
+      customerName: customer.name,
+
+      customerPhone: customer.phone,
 
       products,
 

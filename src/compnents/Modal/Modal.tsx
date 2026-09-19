@@ -49,7 +49,11 @@ function Modal() {
         currency: details.currency,
         quantity: 1,
       };
-      const result = await createOrder(user.id, [orderProduct]);
+      const customer = {
+        name: user.name,
+        phone: user.phone,
+      };
+      const result = await createOrder(user.id, [orderProduct], customer);
 
       if (!result.success) {
         notification.setStatus("error");
@@ -61,7 +65,7 @@ function Modal() {
         return;
       }
 
-      sendWhatsAppOrder([orderProduct]);
+      sendWhatsAppOrder([orderProduct], customer);
       notification.setStatus("info");
       notification.setMessage({
         h1: "Demande envoyée",
