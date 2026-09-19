@@ -81,7 +81,10 @@ export async function loginUser(email: string, password: string) {
 export async function resetPassword(email: string) {
   try {
     if (email) {
-      const result = await sendPasswordResetEmail(auth, email);
+      const result = await sendPasswordResetEmail(auth, email, {
+        url: `${window.location.origin}/reset-password`,
+        handleCodeInApp: true,
+      });
 
       return { result, status: true };
     }
