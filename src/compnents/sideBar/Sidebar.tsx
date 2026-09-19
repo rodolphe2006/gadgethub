@@ -1,17 +1,25 @@
 import "./sidebar.css";
-import { CategoriesList } from "../../data/CategoriesList";
-
+import { useProducts } from "../../contexts/Products/useProducts";
 
 function Sidebar() {
+  const { categories, selectedCategory, setCategory } = useProducts();
+
+  // Desktop category buttons update the same global filter as mobile categories.
   return (
     <div className="side-bar">
       <div className="categories-conatainer">
         <h2>categories</h2>
         <ul>
-          {CategoriesList.map((category) => {
-            const cleanCategory = category.trim();
-
-            return <button key={cleanCategory}>{cleanCategory}</button>;
+          {categories.map((category) => {
+            return (
+              <button
+                key={category}
+                className={selectedCategory === category ? "active" : ""}
+                onClick={() => setCategory(category)}
+              >
+                {category}
+              </button>
+            );
           })}
         </ul>
       </div>

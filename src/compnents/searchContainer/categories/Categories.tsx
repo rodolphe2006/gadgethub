@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { CategoriesList } from "../../../data/CategoriesList";
 import "./categories.css";
+import { useProducts } from "../../../contexts/Products/useProducts";
 
 function Categories() {
-  const [selectedCategory, setSelectedCategory] = useState(
-    CategoriesList[0].trim(),
-  );
+  const { categories, selectedCategory, setCategory } = useProducts();
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const categoriesRef = useRef<HTMLDivElement>(null);
@@ -22,7 +20,8 @@ function Categories() {
   }, []);
 
   function selectCategory(category: string, index: number) {
-    setSelectedCategory(category.trim());
+    // Keep the mobile selector and the product grid synchronized.
+    setCategory(category);
     setActiveIndex(index);
     setIsOpen(false);
   }
@@ -51,7 +50,7 @@ function Categories() {
           role="listbox"
           aria-labelledby="category-label"
         >
-          {CategoriesList.map((category, index) => {
+          {categories.map((category, index) => {
             const cleanCategory = category.trim();
 
             return (

@@ -1,8 +1,8 @@
 import { IoSearchSharp } from "react-icons/io5";
 import { useState } from "react";
 import "./searchbar.css";
-import useSearch from "../../../hooks/useSearch";
 import SearchSuggestions from "./SearchSuggestions";
+import { useProducts } from "../../../contexts/Products/useProducts";
 type Props = {
   type: React.HTMLInputTypeAttribute;
   onSelect?: (id: string) => void;
@@ -11,8 +11,13 @@ type Props = {
 function SearchBar({ type, onSelect, onSearch }: Props) {
   const [searched, setSearched] = useState<string>("");
   const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
+  const { products } = useProducts();
 
-  const result = useSearch(searched);
+  const result = products
+    .filter((item) =>
+      item.name.toLowerCase().includes(searched.trim().toLowerCase()),
+    )
+    .map((item) => ({ name: item.name, id: item.id }));
 
   // Suggestions select one product; the search button submits the full query.
   function handleSearchChange(value: string) {

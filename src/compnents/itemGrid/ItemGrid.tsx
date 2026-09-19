@@ -1,4 +1,3 @@
-import items from "../../assets/Data/Products.json";
 import "./itemGrid.css";
 import { useRef, useLayoutEffect } from "react";
 import { animateCards } from "../../animation/animateCard";
@@ -7,20 +6,17 @@ import { useNavigate } from "react-router-dom";
 import { TiShoppingCart } from "react-icons/ti";
 import useAuth from "../../hooks/useAuth";
 import useNotification from "../../hooks/useNotification";
+import { useProducts } from "../../contexts/Products/useProducts";
 
 import productDetails from "../../assets/Data/ProductsDetails.json";
 type ProductId = keyof typeof productDetails;
 
-type Props = {
-  selectedProductId?: string;
-  searchQuery?: string;
-};
-
-function ItemGrid({ selectedProductId, searchQuery = "" }: Props) {
+function ItemGrid() {
   const { openModal, setId } = useModal();
   const navigate = useNavigate();
   const { user } = useAuth();
   const notification = useNotification();
+  const { filteredProducts } = useProducts();
   const cardsRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (cardsRef.current) {
@@ -46,14 +42,8 @@ function ItemGrid({ selectedProductId, searchQuery = "" }: Props) {
     alert("Article ajouté au panier.");
   };
 
-  // An id selects one product; a text query keeps every matching product.
-  const visibleItems = selectedProductId
-    ? items.filter((item) => item.id === selectedProductId)
-    : searchQuery
-      ? items.filter((item) =>
-          item.name.toLowerCase().includes(searchQuery.toLowerCase()),
-        )
-      : items;
+  // Render the context's already-filtered list instead of fetching product data locally.
+  const visibleItems = filteredProducts;
 
   return (
     <section ref={cardsRef} id="boutique-item-grid" className="item-grid">

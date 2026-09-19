@@ -8,11 +8,11 @@ export default function NotificationProvider({
   children: React.ReactNode;
 }) {
   const [message, setMessage] = useState<MessageType>({
-    h1: "Test",
-    p: "This is a test",
+    h1: "",
+    p: "",
   });
   const [status, setStatus] = useState<NotificationStatus>("error");
-  const [display, setDisplay] = useState(true);
+  const [display, setDisplay] = useState(false);
 
   return (
     <NotifContext.Provider
