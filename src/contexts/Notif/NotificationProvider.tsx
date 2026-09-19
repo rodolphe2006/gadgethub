@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NotifContext } from "./NotificationContext";
-import type { MessageType } from "./NotificationContext";
+import type { MessageType, NotificationStatus } from "./NotificationContext";
 
 export default function NotificationProvider({
   children,
@@ -11,7 +11,7 @@ export default function NotificationProvider({
     h1: "Test",
     p: "This is a test",
   });
-  const [status, setStatus] = useState<"success" | "error" | null>("error");
+  const [status, setStatus] = useState<NotificationStatus>("error");
   const [display, setDisplay] = useState(true);
 
   return (

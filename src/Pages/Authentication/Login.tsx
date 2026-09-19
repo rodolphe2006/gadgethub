@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import useNotification from "../../hooks/useNotification.ts";
 import Input from "../../compnents/input/Input";
 import { handleLoginSubmit } from "../../utils/handleLoginSubmit.ts";
@@ -16,6 +17,7 @@ const fields = ["mail", "password"] as const;
 function Login({ onCreateAccount, onForgotPassword }: LoginProps) {
   const [form, setForm] = useState({ email: "", password: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   const notification = useNotification();
 
@@ -39,6 +41,10 @@ function Login({ onCreateAccount, onForgotPassword }: LoginProps) {
               "Impossible de vous connecter. Veuillez réessayer.",
             ),
       });
+
+      if (result.status) {
+        navigate("/");
+      }
     } finally {
       setIsSubmitting(false);
     }

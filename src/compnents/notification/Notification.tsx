@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import useNotification from "../../hooks/useNotification.ts";
 import "./notification.css";
 import { MdError } from "react-icons/md";
+import { MdInfoOutline } from "react-icons/md";
 import { FaCircleCheck } from "react-icons/fa6";
 
 function Notification() {
@@ -30,9 +31,9 @@ function Notification() {
 
   return (
     <div
-      className={`notification ${status === "success" ? "success" : "error"} ${
-        isVisible ? "visible" : "hidden"
-      }`}
+      className={`notification ${
+        status === "success" ? "success" : status === "info" ? "info" : "error"
+      } ${isVisible ? "visible" : "hidden"}`}
       role="status"
       aria-live="polite"
       onClick={() => {
@@ -42,6 +43,8 @@ function Notification() {
     >
       {status === "error" ? (
         <MdError className="notif-icon" />
+      ) : status === "info" ? (
+        <MdInfoOutline className="notif-icon" />
       ) : (
         <FaCircleCheck className="notif-icon" />
       )}

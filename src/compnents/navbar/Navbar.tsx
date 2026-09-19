@@ -7,6 +7,7 @@ import logo from "../../assets/Gadgethub.png";
 import { FaUser, FaUserCircle, FaBookOpen } from "react-icons/fa";
 import { TiShoppingCart } from "react-icons/ti";
 import useAuth from "../../hooks/useAuth";
+import useNotification from "../../hooks/useNotification";
 
 import SearchBar from "../searchContainer/searchbar/SearchBar";
 const actions = [
@@ -27,9 +28,25 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuth();
+  const notification = useNotification();
   const visibleActions = user
     ? actions.filter((action) => action.name !== "Compte")
     : actions;
+
+  const handleAction = (to: string) => {
+    if (to === "/Pannier" && !user) {
+      notification.setStatus("info");
+      notification.setMessage({
+        h1: "Connexion requise",
+        p: "Veuillez vous connecter pour accéder à votre panier.",
+      });
+      notification.setDisplay(true);
+      navigate("/Authentication");
+      return;
+    }
+
+    navigate(to);
+  };
 
   useEffect(() => {
     const handleScroll = () =>
@@ -83,7 +100,7 @@ export default function Navbar({
                 </button>
               )}
               {visibleActions.map((a, index) => (
-                <button key={index} onClick={() => navigate(a.to)}>
+                <button key={index} onClick={() => handleAction(a.to)}>
                   {a.icon} {a.name}
                 </button>
               ))}
@@ -106,7 +123,7 @@ export default function Navbar({
               </button>
             )}
             {visibleActions.map((a, index) => (
-              <button key={index} onClick={() => navigate(a.to)}>
+              <button key={index} onClick={() => handleAction(a.to)}>
                 {a.icon}
               </button>
             ))}

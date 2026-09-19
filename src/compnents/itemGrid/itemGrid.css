@@ -136,6 +136,11 @@
   transform: translateY(-4px) scale(1.05);
   transition: all 0.2s ease-in;
 }
+.price-action .cart-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
 @media (min-width: 768px) {
   .item-grid {
     width: 80%;

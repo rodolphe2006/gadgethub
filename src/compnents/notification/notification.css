@@ -64,6 +64,10 @@
   color: #dc2626;
 }
 
+.notification.info .notif-icon {
+  color: #ea580c;
+}
+
 .notif-container {
   flex: 1;
   display: flex;

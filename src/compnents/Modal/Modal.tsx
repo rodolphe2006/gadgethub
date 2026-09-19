@@ -4,11 +4,33 @@ import item from "../../assets/Data/ProductsDetails.json";
 import { TiShoppingCart } from "react-icons/ti";
 import { MdArrowForwardIos } from "react-icons/md";
 import { IoMdClose } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
+import useAuth from "../../hooks/useAuth";
+import useNotification from "../../hooks/useNotification";
 
 function Modal() {
   const { open, closeModal, id } = useModal();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const notification = useNotification();
 
   const details = id ? item[id] : null;
+
+  const handleProtectedAction = () => {
+    if (!user) {
+      notification.setStatus("info");
+      notification.setMessage({
+        h1: "Connexion requise",
+        p: "Veuillez vous connecter pour commander un article.",
+      });
+      notification.setDisplay(true);
+      closeModal();
+      navigate("/Authentication");
+      return;
+    }
+
+    alert("Cette fonctionnalité sera bientôt disponible.");
+  };
 
   if (!open || !details) {
     return (
@@ -57,10 +79,10 @@ function Modal() {
           </div>
 
           <div className="actions">
-            <button className="to-panier">
+            <button className="to-panier" onClick={handleProtectedAction}>
               <TiShoppingCart className="actions-icon" />
             </button>
-            <button className="order">
+            <button className="order" onClick={handleProtectedAction}>
               Commander
               <MdArrowForwardIos className="actions-icon" />
             </button>

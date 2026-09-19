@@ -1,24 +1,63 @@
 import "./pannier.css";
+import { useEffect } from "react";
 import { IoTrashBinOutline } from "react-icons/io5";
 import { FaChevronRight } from "react-icons/fa";
 import items from "../../assets/Data/Products.json";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 import { useModal } from "../../hooks/useModal";
+import { useNavigate } from "react-router-dom";
+import useAuth from "../../hooks/useAuth";
+import useNotification from "../../hooks/useNotification";
 
 type ProductId = keyof typeof productDetails;
 
 function Pannier() {
   const { openModal } = useModal();
+  const navigate = useNavigate();
+  const { user, loading } = useAuth();
+  const notification = useNotification();
   const quantity = 5;
   const totalusd = 200;
   const totalfc = 20000;
+
+  useEffect(() => {
+    if (!loading && !user) {
+      notification.setStatus("info");
+      notification.setMessage({
+        h1: "Connexion requise",
+        p: "Veuillez vous connecter pour accéder à votre panier.",
+      });
+      notification.setDisplay(true);
+      navigate("/Authentication", { replace: true });
+    }
+  }, [loading, navigate, notification, user]);
+
+  if (loading || !user) {
+    return null;
+  }
+
+  const handleOrder = () => {
+    if (!user) {
+      notification.setStatus("info");
+      notification.setMessage({
+        h1: "Connexion requise",
+        p: "Veuillez vous connecter pour finaliser votre commande.",
+      });
+      notification.setDisplay(true);
+      navigate("/Authentication");
+      return;
+    }
+
+    alert("La commande sera bientôt disponible.");
+  };
+
   return (
     <main className="pannier">
       <div className="commander">
         <h1>
           Total | <span>{totalusd}$ </span> et <span>{totalfc}Fc</span>
         </h1>
-        <button>
+        <button onClick={handleOrder}>
           Commander <FaChevronRight />
         </button>
       </div>

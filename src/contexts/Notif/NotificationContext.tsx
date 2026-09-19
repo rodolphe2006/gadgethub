@@ -5,11 +5,13 @@ export type MessageType = {
   p: string;
 };
 
+export type NotificationStatus = "success" | "error" | "info" | null;
+
 export interface NotifType {
   message: MessageType;
   setMessage: React.Dispatch<SetStateAction<MessageType>>;
-  status: "success" | "error" | null;
-  setStatus: React.Dispatch<SetStateAction<"success" | "error" | null>>;
+  status: NotificationStatus;
+  setStatus: React.Dispatch<SetStateAction<NotificationStatus>>;
   display: boolean;
   setDisplay: React.Dispatch<SetStateAction<boolean>>;
 }

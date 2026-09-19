@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Input from "../../compnents/input/Input";
 import { handleRegisterSubmit } from "../../utils/handleRegisterSubmit.ts";
 import useNotification from "../../hooks/useNotification.ts";
@@ -20,6 +21,7 @@ function SignIn({ onLogin }: SignInProps) {
     password: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
   const notification = useNotification();
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -53,7 +55,7 @@ function SignIn({ onLogin }: SignInProps) {
       });
 
       if (result.status) {
-        onLogin();
+        navigate("/");
       }
     } finally {
       setIsSubmitting(false);

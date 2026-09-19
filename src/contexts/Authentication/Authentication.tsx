@@ -13,7 +13,6 @@ function AuthenticationProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setLoading(false);
       if (currentUser) {
         const userInfo = await getUserInfo(currentUser.uid);
         if (userInfo?.status) {
@@ -21,8 +20,10 @@ function AuthenticationProvider({ children }: { children: React.ReactNode }) {
         } else {
           setUser(null);
         }
-        setLoading(false);
+      } else {
+        setUser(null);
       }
+      setLoading(false);
     });
 
     return () => unSubscribe();
