@@ -9,6 +9,7 @@ import useNotification from "../../hooks/useNotification";
 import { useProducts } from "../../contexts/Products/useProducts";
 import addToCart from "../../firebase/addToCart";
 import LoadingDots from "../loading/LoadingDots";
+import LoadingState from "../loading/LoadingState";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 type ProductId = keyof typeof productDetails;
 
@@ -17,7 +18,7 @@ function ItemGrid() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const notification = useNotification();
-  const { filteredProducts } = useProducts();
+  const { filteredProducts, isLoading } = useProducts();
   const [addingProductId, setAddingProductId] = useState<string | null>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -68,42 +69,46 @@ function ItemGrid() {
 
   return (
     <section ref={cardsRef} id="boutique-item-grid" className="item-grid">
-      {visibleItems.map((i, key) => (
-        <div
-          key={key}
-          className="items"
-          onClick={() => {
-            openModal(i.id as ProductId);
-            setId(i.id as ProductId);
-          }}
-        >
-          <span className="condition">{i.condition}</span>
-          <div className="item-image">
-            <img src={i.image} alt="item image" />
+      {isLoading ? (
+        <LoadingState message="Chargement du catalogue..." />
+      ) : (
+        visibleItems.map((i, key) => (
+          <div
+            key={key}
+            className="items"
+            onClick={() => {
+              openModal(i.id as ProductId);
+              setId(i.id as ProductId);
+            }}
+          >
+            <span className="condition">{i.condition}</span>
+            <div className="item-image">
+              <img src={i.image} alt="item image" />
+            </div>
+            <div className="description">
+              <h2>{i.name}</h2>
+              <p>{i.shortDescription}</p>
+            </div>
+            <div className="price-action">
+              <span>{`${i.price} ${i.currency === "USD" ? "$" : "Fc"}`}</span>
+              <button
+                type="button"
+                aria-label="Ajouter au panier"
+                title="Ajouter au panier"
+                disabled={addingProductId === i.id}
+                aria-busy={addingProductId === i.id}
+                onClick={(event) => handleAddToCart(event, i.id)}
+              >
+                {addingProductId === i.id ? (
+                  <LoadingDots label="Ajout au panier en cours" />
+                ) : (
+                  <TiShoppingCart className="cart-icon" />
+                )}
+              </button>
+            </div>
           </div>
-          <div className="description">
-            <h2>{i.name}</h2>
-            <p>{i.shortDescription}</p>
-          </div>
-          <div className="price-action">
-            <span>{`${i.price} ${i.currency === "USD" ? "$" : "Fc"}`}</span>
-            <button
-              type="button"
-              aria-label="Ajouter au panier"
-              title="Ajouter au panier"
-              disabled={addingProductId === i.id}
-              aria-busy={addingProductId === i.id}
-              onClick={(event) => handleAddToCart(event, i.id)}
-            >
-              {addingProductId === i.id ? (
-                <LoadingDots label="Ajout au panier en cours" />
-              ) : (
-                <TiShoppingCart className="cart-icon" />
-              )}
-            </button>
-          </div>
-        </div>
-      ))}
+        ))
+      )}
     </section>
   );
 }

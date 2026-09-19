@@ -1,26 +1,40 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import productsData from "../../assets/Data/Products.json";
 import { ProductContext } from "./ProductContext";
 
 export function ProductProvider({ children }: { children: React.ReactNode }) {
+  const [products, setProducts] = useState<typeof productsData>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Toutes");
   const [selectedProductId, setSelectedProductId] = useState("");
 
+  useEffect(() => {
+    let isActive = true;
+
+    Promise.resolve(productsData).then((catalog) => {
+      if (!isActive) return;
+
+      setProducts(catalog);
+      setIsLoading(false);
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   // Derive categories from the product data so filters never drift from the catalog.
   const categories = useMemo(
-    () => [
-      "Toutes",
-      ...new Set(productsData.map((product) => product.category)),
-    ],
-    [],
+    () => ["Toutes", ...new Set(products.map((product) => product.category))],
+    [products],
   );
 
   // Keep search, category, and selected-product filtering in one shared list.
   const filteredProducts = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
-    return productsData.filter((product) => {
+    return products.filter((product) => {
       const matchesCategory =
         selectedCategory === "Toutes" || product.category === selectedCategory;
       const matchesSearch =
@@ -34,7 +48,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
 
       return matchesCategory && matchesSearch && matchesProduct;
     });
-  }, [searchQuery, selectedCategory, selectedProductId]);
+  }, [products, searchQuery, selectedCategory, selectedProductId]);
 
   // A text search clears a previous exact-product selection.
   const searchProducts = useCallback((query: string) => {
@@ -63,7 +77,8 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
   return (
     <ProductContext.Provider
       value={{
-        products: productsData,
+        products,
+        isLoading,
         filteredProducts,
         categories,
         searchQuery,

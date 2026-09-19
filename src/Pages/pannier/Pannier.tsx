@@ -9,6 +9,7 @@ import getCartItems from "../../firebase/getCartItems";
 import removeFromCart from "../../firebase/removeItem";
 import items from "../../assets/Data/Products.json";
 import productDetails from "../../assets/Data/ProductsDetails.json";
+import LoadingState from "../../compnents/loading/LoadingState";
 
 type ProductId = keyof typeof productDetails;
 
@@ -18,6 +19,7 @@ function Pannier() {
   const [removingProductId, setRemovingProductId] = useState<string | null>(
     null,
   );
+  const [isCartLoading, setIsCartLoading] = useState(true);
   const navigate = useNavigate();
 
   const { user, loading } = useAuth();
@@ -39,8 +41,13 @@ function Pannier() {
     }
 
     async function loadCart() {
-      const cartProducts = await handleGetItems();
-      setProducts(cartProducts);
+      setIsCartLoading(true);
+      try {
+        const cartProducts = await handleGetItems();
+        setProducts(cartProducts);
+      } finally {
+        setIsCartLoading(false);
+      }
     }
 
     if (!loading && !user) {
@@ -60,7 +67,11 @@ function Pannier() {
     }
   }, [loading, user, navigate, notification]);
 
-  if (loading || !user) {
+  if (loading) {
+    return <LoadingState message="Vérification de votre panier..." />;
+  }
+
+  if (!user) {
     return null;
   }
 
@@ -104,57 +115,61 @@ function Pannier() {
   return (
     <main className="pannier">
       <section className="card-container">
-        {products.map((product) => {
-          const productId = product.id as ProductId;
+        {isCartLoading ? (
+          <LoadingState message="Chargement de vos articles..." />
+        ) : (
+          products.map((product) => {
+            const productId = product.id as ProductId;
 
-          return (
-            <div
-              key={product.id}
-              className="card"
-              onClick={() => openModal(productId)}
-            >
-              <div className="card-img">
-                <img src={product.image} alt={product.shortDescription} />
+            return (
+              <div
+                key={product.id}
+                className="card"
+                onClick={() => openModal(productId)}
+              >
+                <div className="card-img">
+                  <img src={product.image} alt={product.shortDescription} />
 
-                <span>{product.condition}</span>
-              </div>
-
-              <div className="name-price">
-                <div className="name">
-                  <h1>{product.name}</h1>
-
-                  <p>{product.shortDescription}</p>
-
-                  <p className="pieces">
-                    <span>{quantity}</span> pieces
-                  </p>
+                  <span>{product.condition}</span>
                 </div>
 
-                <div className="price-delete">
-                  <h3>
-                    {quantity * product.price}
-                    {product.currency === "USD" ? "$" : "Fc"}
-                  </h3>
+                <div className="name-price">
+                  <div className="name">
+                    <h1>{product.name}</h1>
 
-                  <button
-                    type="button"
-                    aria-label={`Retirer ${product.name} du panier`}
-                    title="Retirer du panier"
-                    disabled={removingProductId === product.id}
-                    aria-busy={removingProductId === product.id}
-                    onClick={(event) => handleRemoveItem(event, product.id)}
-                  >
-                    {removingProductId === product.id ? (
-                      "..."
-                    ) : (
-                      <IoTrashBinOutline className="icon" />
-                    )}
-                  </button>
+                    <p>{product.shortDescription}</p>
+
+                    <p className="pieces">
+                      <span>{quantity}</span> pieces
+                    </p>
+                  </div>
+
+                  <div className="price-delete">
+                    <h3>
+                      {quantity * product.price}
+                      {product.currency === "USD" ? "$" : "Fc"}
+                    </h3>
+
+                    <button
+                      type="button"
+                      aria-label={`Retirer ${product.name} du panier`}
+                      title="Retirer du panier"
+                      disabled={removingProductId === product.id}
+                      aria-busy={removingProductId === product.id}
+                      onClick={(event) => handleRemoveItem(event, product.id)}
+                    >
+                      {removingProductId === product.id ? (
+                        "..."
+                      ) : (
+                        <IoTrashBinOutline className="icon" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </section>
     </main>
   );

@@ -3,6 +3,7 @@ import type { Product } from "./ProductContext.types";
 
 export type ProductContextValue = {
   products: Product[];
+  isLoading: boolean;
   filteredProducts: Product[];
   categories: string[];
   searchQuery: string;

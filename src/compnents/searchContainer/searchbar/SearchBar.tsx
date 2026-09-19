@@ -13,15 +13,18 @@ function SearchBar({ type, onSelect, onSearch }: Props) {
   const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
   const { products } = useProducts();
 
-  const result = products
-    .filter((item) =>
-      item.name.toLowerCase().includes(searched.trim().toLowerCase()),
-    )
-    .map((item) => ({ name: item.name, id: item.id }));
+  const result = searched.trim()
+    ? products
+        .filter((item) =>
+          item.name.toLowerCase().includes(searched.trim().toLowerCase()),
+        )
+        .map((item) => ({ name: item.name, id: item.id }))
+    : [];
 
   // Suggestions select one product; the search button submits the full query.
   function handleSearchChange(value: string) {
     setSearched(value);
+    setIsSuggestionsOpen(Boolean(value.trim()));
     if (!value.trim()) {
       onSelect?.("");
     }
@@ -50,7 +53,7 @@ function SearchBar({ type, onSelect, onSearch }: Props) {
         type={type}
         placeholder="Recherche..."
         value={searched}
-        onFocus={() => setIsSuggestionsOpen(true)}
+        onFocus={() => setIsSuggestionsOpen(Boolean(searched.trim()))}
         onChange={(e) => handleSearchChange(e.target.value)}
       />
 
