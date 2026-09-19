@@ -16,6 +16,7 @@ function Modal() {
 
   const details = id ? item[id] : null;
 
+  // Product actions require an account before they can affect the cart/order flow.
   const handleProtectedAction = () => {
     if (!user) {
       notification.setStatus("info");

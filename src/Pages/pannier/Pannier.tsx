@@ -20,6 +20,7 @@ function Pannier() {
   const totalusd = 200;
   const totalfc = 20000;
 
+  // The cart is private, including when its URL is opened directly.
   useEffect(() => {
     if (!loading && !user) {
       notification.setStatus("info");

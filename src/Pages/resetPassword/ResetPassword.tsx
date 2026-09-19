@@ -28,6 +28,7 @@ function ResetPassword() {
     event.preventDefault();
     if (isSubmitting) return;
 
+    // Zod validates password strength and confirms both fields match.
     const validation = validateResetPasswordForm(form);
     if (!validation.success) {
       notification.setDisplay(true);

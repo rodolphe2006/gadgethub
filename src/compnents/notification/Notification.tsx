@@ -29,6 +29,7 @@ function Notification() {
     return null;
   }
 
+  // Choose the visual treatment and icon from the notification status.
   return (
     <div
       className={`notification ${

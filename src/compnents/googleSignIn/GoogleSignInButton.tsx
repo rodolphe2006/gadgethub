@@ -17,6 +17,7 @@ function GoogleSignInButton() {
     setIsSubmitting(true);
 
     try {
+      // The Firebase helper handles popup auth and creates the user's profile.
       const result = await signInWithGoogle();
 
       notification.setDisplay(true);

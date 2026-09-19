@@ -29,7 +29,7 @@ export async function registerUser(
       password,
     );
     try {
-      // Save Firestore profile
+      // Auth and Firestore must share the same Firebase UID.
       const saveResult = await saveUserInfo(credential.user.uid, {
         ...data,
         id: credential.user.uid,
@@ -48,7 +48,7 @@ export async function registerUser(
         user: credential.user,
       };
     } catch (error) {
-      // Roll back Authentication if Firestore fails
+      // Do not leave an Auth account without its required profile.
       await credential.user.delete();
 
       throw error;
@@ -81,6 +81,7 @@ export async function loginUser(email: string, password: string) {
 export async function resetPassword(email: string) {
   try {
     if (email) {
+      // The custom reset page receives Firebase's oobCode from this URL.
       const result = await sendPasswordResetEmail(auth, email, {
         url: `${window.location.origin}/reset-password`,
         handleCodeInApp: true,
@@ -103,6 +104,7 @@ export async function signInWithGoogle() {
       try {
         const user = result.user;
 
+        // Create the same UID-based profile for Google users.
         await saveUserInfo(user.uid, {
           id: user.uid,
           name: user.displayName ?? "Utilisateur",

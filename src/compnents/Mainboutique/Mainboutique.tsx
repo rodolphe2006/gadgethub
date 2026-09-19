@@ -1,11 +1,20 @@
 import "./mainBoutique.css";
 import Sidebar from "../sideBar/Sidebar";
 import ItemGrid from "../itemGrid/ItemGrid";
-function Mainboutique() {
+
+type Props = {
+  selectedProductId: string;
+  searchQuery: string;
+};
+
+function Mainboutique({ selectedProductId, searchQuery }: Props) {
   return (
     <section className="main-boutique">
       <Sidebar />
-      <ItemGrid />
+      <ItemGrid
+        selectedProductId={selectedProductId}
+        searchQuery={searchQuery}
+      />
     </section>
   );
 }

@@ -33,6 +33,7 @@ export default function Navbar({
     ? actions.filter((action) => action.name !== "Compte")
     : actions;
 
+  // Cart navigation is protected while the account action is replaced by Profile.
   const handleAction = (to: string) => {
     if (to === "/Pannier" && !user) {
       notification.setStatus("info");
@@ -110,7 +111,21 @@ export default function Navbar({
             </button>
           </div>
         </nav>
-        {!hideSearch && <SearchBar type={"text"} />}
+        {!hideSearch && (
+          <SearchBar
+            type="text"
+            onSelect={(id) => {
+              if (id) {
+                navigate(`/?product=${encodeURIComponent(id)}`);
+              } else {
+                navigate("/");
+              }
+            }}
+            onSearch={(query) => {
+              navigate(query ? `/?search=${encodeURIComponent(query)}` : "/");
+            }}
+          />
+        )}
         <div className="pc-menu">
           <div className="profil-cart">
             {user && (

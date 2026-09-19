@@ -5,6 +5,7 @@ export type MessageType = {
   p: string;
 };
 
+// Info is used for guidance, such as redirecting a visitor to login.
 export type NotificationStatus = "success" | "error" | "info" | null;
 
 export interface NotifType {

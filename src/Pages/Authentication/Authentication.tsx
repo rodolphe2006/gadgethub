@@ -21,12 +21,14 @@ function Authentication() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
 
+  // Authenticated users should never remain on the authentication screens.
   useEffect(() => {
     if (!loading && user) {
       navigate("/", { replace: true });
     }
   }, [loading, navigate, user]);
 
+  // Avoid flashing the forms while Firebase restores the current session.
   if (loading || user) {
     return null;
   }

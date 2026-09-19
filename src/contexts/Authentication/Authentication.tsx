@@ -13,6 +13,7 @@ function AuthenticationProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      // Keep the app in a loading state until the Firestore profile is resolved.
       if (currentUser) {
         const userInfo = await getUserInfo(currentUser.uid);
         if (userInfo?.status) {

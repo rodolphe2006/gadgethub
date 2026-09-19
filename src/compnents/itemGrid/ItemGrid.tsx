@@ -11,7 +11,12 @@ import useNotification from "../../hooks/useNotification";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 type ProductId = keyof typeof productDetails;
 
-function ItemGrid() {
+type Props = {
+  selectedProductId?: string;
+  searchQuery?: string;
+};
+
+function ItemGrid({ selectedProductId, searchQuery = "" }: Props) {
   const { openModal, setId } = useModal();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -26,6 +31,7 @@ function ItemGrid() {
   const handleAddToCart = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
 
+    // Keep card clicks separate from the protected add-to-cart action.
     if (!user) {
       notification.setStatus("info");
       notification.setMessage({
@@ -40,9 +46,18 @@ function ItemGrid() {
     alert("Article ajouté au panier.");
   };
 
+  // An id selects one product; a text query keeps every matching product.
+  const visibleItems = selectedProductId
+    ? items.filter((item) => item.id === selectedProductId)
+    : searchQuery
+      ? items.filter((item) =>
+          item.name.toLowerCase().includes(searchQuery.toLowerCase()),
+        )
+      : items;
+
   return (
-    <section ref={cardsRef} className="item-grid">
-      {items.map((i, key) => (
+    <section ref={cardsRef} id="boutique-item-grid" className="item-grid">
+      {visibleItems.map((i, key) => (
         <div
           key={key}
           className="items"
