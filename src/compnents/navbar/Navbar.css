@@ -197,13 +197,14 @@
     align-items: center;
     justify-content: center;
     flex-direction: row;
+    width: 100px;
   }
   .pc-menu {
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2.5rem;
+    gap: 1rem;
   }
 
   .profil-cart button {
@@ -231,7 +232,7 @@
   }
   .pc-menu .contact {
     height: 32px;
-    width: 230px;
+    max-width: 230px;
     border-radius: 4px;
     background-color: var(--main-color);
     border: none;
