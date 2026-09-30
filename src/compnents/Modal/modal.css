@@ -198,7 +198,7 @@
   padding: 4px 16px;
   font-family: var(--Main-font-familly);
   font-weight: 900;
-  font-size: var(12px, 2vh, 14px);
+  font-size: clamp(12px, 2vh, 14px);
   color: var(--dark-color);
   border: 1px solid var(--dark-color);
   border-radius: 40px;
