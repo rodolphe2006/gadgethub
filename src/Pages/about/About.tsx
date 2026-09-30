@@ -1,7 +1,7 @@
 import "./about.css";
 import "../../animation/animatedbg.css";
 import { FaAngleRight } from "react-icons/fa";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import aboutheroanimate from "../../animation/aboutheroAnimate";
 
 import { sectioncontent, link } from "../../data/sectionContent";
@@ -15,6 +15,7 @@ import animateSidebar from "../../animation/animateSidebar";
 const input = ["name", "mail", "tel"] as const;
 
 function About() {
+  const [formValues, setFormValues] = useState({ name: "", mail: "", tel: "" });
   const heroRef = useRef<HTMLElement | null>(null);
   const stackSectionRef = useRef<HTMLElement | null>(null);
   const aboutSectionsRef = useRef<HTMLElement | null>(null);
@@ -134,7 +135,15 @@ function About() {
             <div className="inputs">
               {" "}
               {input.map((i, k) => (
-                <Input type={i} key={k} />
+                <Input
+                  key={k}
+                  type={i}
+                  name={i}
+                  value={formValues[i]}
+                  onChange={(event) =>
+                    setFormValues({ ...formValues, [i]: event.target.value })
+                  }
+                />
               ))}
             </div>
             <div className="envoyer">

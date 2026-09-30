@@ -7,7 +7,7 @@ import NavbarLayout from "./compnents/NavbarLayout";
 import Modal from "./compnents/Modal/Modal";
 import Notification from "./compnents/notification/Notification";
 import ResetPassword from "./Pages/resetPassword/ResetPassword";
-import Profil from "./compnents/Profil/Profil";
+
 function App() {
   return (
     <>

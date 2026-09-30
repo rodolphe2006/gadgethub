@@ -19,7 +19,7 @@ export async function handleRegisterSubmit(form: RegisterFormValues) {
 
   const result = await registerUser(parsed.data.email, parsed.data.password, {
     id: "",
-    role: "user",
+    role: "customer",
     name: parsed.data.name,
     phone: parsed.data.phone,
     createdAt: Timestamp.now(),
