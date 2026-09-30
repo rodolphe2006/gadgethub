@@ -10,6 +10,8 @@ import removeFromCart from "../../firebase/removeItem";
 import items from "../../assets/Data/Products.json";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 import LoadingState from "../../compnents/loading/LoadingState";
+import EmptyState from "../../compnents/Empty/EmptyState";
+import { IoBagHandleOutline } from "react-icons/io5";
 
 type ProductId = keyof typeof productDetails;
 
@@ -117,6 +119,14 @@ function Pannier() {
       <section className="card-container">
         {isCartLoading ? (
           <LoadingState message="Chargement de vos articles..." />
+        ) : products.length === 0 ? (
+          <EmptyState
+            icon={<IoBagHandleOutline />}
+            title="Votre panier est encore vide"
+            description="Parcourez la boutique et ajoutez-y les articles qui vous plaisent."
+            actionLabel="Explorer la boutique"
+            onAction={() => navigate("/")}
+          />
         ) : (
           products.map((product) => {
             const productId = product.id as ProductId;
