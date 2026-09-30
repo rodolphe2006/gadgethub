@@ -58,7 +58,7 @@ function Pannier() {
       });
       notification.setDisplay(true);
 
-      navigate("/Authentication", { replace: true });
+      navigate("/", { replace: true });
       return;
     }
 

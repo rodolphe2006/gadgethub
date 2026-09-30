@@ -1,0 +1,89 @@
+.profil {
+  background-image: url("../../assets/beautifulbg.jpg");
+  background-position: right;
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  padding-top: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.profil-container {
+  border-radius: 16px;
+  width: 90%;
+  height: 98%;
+  background-color: #f1faff11;
+  backdrop-filter: blur(15px);
+  padding: 4px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.149);
+}
+.enhancer {
+  position: relative;
+  width: 100%;
+  height: 12%;
+  border-radius: 12px;
+  background-image: url("../../assets/beautifulbg.jpg");
+  background-position: right;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  span {
+    width: 60px;
+    height: 60px;
+    background-color: var(--main-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--Main-font-familly);
+    border-radius: 50%;
+    border: 4px solid var(--bright-color);
+    color: var(--bright-color);
+    font-weight: 900;
+    font-size: clamp(16px, 8vh, 24px);
+  }
+  .name-email {
+    position: absolute;
+    top: 70%;
+    left: 5%;
+  }
+  h1 {
+    font-family: var(--Main-font-familly);
+    font-size: clamp(16px, 8vh, 20px);
+    margin-top: 8px;
+    color: var(--dark-color);
+  }
+  p {
+    font-family: var(--second-font);
+    font-size: clamp(12px, 8vh, 14px);
+    margin-top: 4px;
+    color: var(--my-gray);
+    letter-spacing: 4%;
+    font-weight: 400;
+  }
+}
+.edit-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+
+  button {
+    font-family: var(--Main-font-familly);
+    color: var(--dark-color);
+    border: 1px solid var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background-color: transparent;
+    gap: 4px;
+    letter-spacing: 2%;
+    margin: 8px;
+    font-size: clamp(12px, 8vh, 14px);
+  }
+  .icon {
+    font-size: 14px;
+  }
+}

@@ -7,6 +7,7 @@ import NavbarLayout from "./compnents/NavbarLayout";
 import Modal from "./compnents/Modal/Modal";
 import Notification from "./compnents/notification/Notification";
 import ResetPassword from "./Pages/resetPassword/ResetPassword";
+import Profil from "./compnents/Profil/Profil";
 function App() {
   return (
     <>
@@ -16,8 +17,7 @@ function App() {
         <Routes>
           <Route index element={<Boutique />} />
           <Route path="/reset-password" element={<ResetPassword />} />
-          <Route path="/Authentication" element={<Authentication />} />
-
+          <Route path="/Authentication" element={<Authentication />} />\
           <Route path="/about" element={<About />} />
           <Route path="/Pannier" element={<Pannier />} />
         </Routes>

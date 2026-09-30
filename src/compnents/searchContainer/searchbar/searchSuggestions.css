@@ -45,7 +45,7 @@
 
 .search-suggestion:hover,
 .search-suggestion:focus-visible {
-  background: #fff;
+  background: var(--second-color);
 
   outline: none;
   transform: translateX(2px);

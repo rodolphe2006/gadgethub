@@ -1,0 +1,62 @@
+.logout {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  bottom: 0;
+  padding: 8px;
+  gap: 1.5rem;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--my-gray);
+  }
+  h3 {
+    font-family: var(--Main-font-familly);
+    font-size: clamp(12px, 4vh, 14px);
+    letter-spacing: 4%;
+    color: var(--dark-color);
+  }
+  span {
+    font-family: var(--second-font);
+    font-size: clamp(12px, 4vh, 12px);
+    color: var(--my-gray);
+    letter-spacing: 2%;
+  }
+  button {
+    padding: 8px;
+    font-family: var(--Main-font-familly);
+    font-size: clamp(12px, 4vh, 14px);
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #991b1b62;
+    border: 2px solid var(--danger-color);
+    color: var(--bright-color);
+    margin-bottom: 1rem;
+  }
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (min-width: 1000px) {
+  .logout {
+    bottom: 100%;
+    border: none;
+    div {
+      border: none;
+    }
+  }
+}
