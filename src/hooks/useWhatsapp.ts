@@ -8,8 +8,24 @@ export function sendWhatsAppOrder(
     name: string | null;
     phone: string | null;
   },
+  popupWindow?: Window | null,
 ) {
-  const phoneNumber = "256746685078";
+  const rawPhoneNumber = import.meta.env.VITE_PHONE_NUM ?? "";
+  const cleanedPhoneNumber = rawPhoneNumber
+    .replace(/['"]/g, "")
+    .replace(/\s+/g, "")
+    .replace(/[^\d+]/g, "");
+
+  if (!cleanedPhoneNumber) {
+    return null;
+  }
+
+  const phoneNumber = cleanedPhoneNumber.startsWith("00")
+    ? `+${cleanedPhoneNumber.slice(2)}`
+    : cleanedPhoneNumber.startsWith("+")
+      ? cleanedPhoneNumber
+      : `+${cleanedPhoneNumber}`;
+
   const productLines = products
     .map((product) => `- ${product.name}: ${product.price} ${product.currency}`)
     .join("\n");
@@ -31,5 +47,15 @@ export function sendWhatsAppOrder(
     message,
   )}`;
 
-  window.open(whatsappUrl, "_blank");
+  const targetWindow =
+    popupWindow ??
+    window.open("about:blank", "_blank", "noopener,noreferrer");
+
+  if (targetWindow) {
+    targetWindow.location.href = whatsappUrl;
+    return whatsappUrl;
+  }
+
+  window.location.href = whatsappUrl;
+  return whatsappUrl;
 }

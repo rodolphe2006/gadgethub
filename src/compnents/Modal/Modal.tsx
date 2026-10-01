@@ -39,6 +39,8 @@ function Modal() {
 
     if (!details || !id || isOrdering) return;
 
+    const whatsappPopup =
+      window.open("about:blank", "_blank", "noopener,noreferrer");
     setIsOrdering(true);
 
     try {
@@ -56,6 +58,7 @@ function Modal() {
       const result = await createOrder(user.id, [orderProduct], customer);
 
       if (!result.success) {
+        if (whatsappPopup) whatsappPopup.close();
         notification.setStatus("error");
         notification.setMessage({
           h1: "Commande impossible",
@@ -65,7 +68,7 @@ function Modal() {
         return;
       }
 
-      sendWhatsAppOrder([orderProduct], customer);
+      sendWhatsAppOrder([orderProduct], customer, whatsappPopup);
       notification.setStatus("info");
       notification.setMessage({
         h1: "Demande envoyée",
