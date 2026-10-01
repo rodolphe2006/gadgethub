@@ -10,6 +10,8 @@ import { useProducts } from "../../contexts/Products/useProducts";
 import addToCart from "../../firebase/addToCart";
 import LoadingDots from "../loading/LoadingDots";
 import LoadingState from "../loading/LoadingState";
+import EmptyState from "../Empty/EmptyState";
+import { IoSearchOutline } from "react-icons/io5";
 import productDetails from "../../assets/Data/ProductsDetails.json";
 type ProductId = keyof typeof productDetails;
 
@@ -68,9 +70,19 @@ function ItemGrid() {
   const visibleItems = filteredProducts;
 
   return (
-    <section ref={cardsRef} id="boutique-item-grid" className="item-grid">
+    <section
+      ref={cardsRef}
+      id="boutique-item-grid"
+      className={`item-grid${!isLoading && visibleItems.length === 0 ? " item-grid--empty" : ""}`}
+    >
       {isLoading ? (
         <LoadingState message="Chargement du catalogue..." />
+      ) : visibleItems.length === 0 ? (
+        <EmptyState
+          icon={<IoSearchOutline />}
+          title="Aucun produit trouvé"
+          description="Aucun article ne correspond à votre recherche pour le moment."
+        />
       ) : (
         visibleItems.map((i, key) => (
           <div
