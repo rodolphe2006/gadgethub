@@ -12,6 +12,7 @@ import productDetails from "../../assets/Data/ProductsDetails.json";
 import LoadingState from "../../compnents/loading/LoadingState";
 import EmptyState from "../../compnents/Empty/EmptyState";
 import { IoBagHandleOutline } from "react-icons/io5";
+import ConfirmDelete from "../../compnents/ConfirmDelete/ConfirmDelete";
 
 type ProductId = keyof typeof productDetails;
 
@@ -21,6 +22,9 @@ function Pannier() {
   const [removingProductId, setRemovingProductId] = useState<string | null>(
     null,
   );
+  const [productToRemove, setProductToRemove] = useState<
+    (typeof items)[number] | null
+  >(null);
   const [isCartLoading, setIsCartLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -77,14 +81,10 @@ function Pannier() {
     return null;
   }
 
-  async function handleRemoveItem(
-    event: React.MouseEvent<HTMLButtonElement>,
-    productId: string,
-  ) {
-    event.stopPropagation();
+  async function handleRemoveItem() {
+    if (!user || !productToRemove || removingProductId) return;
 
-    if (!user || removingProductId) return;
-
+    const productId = productToRemove.id;
     setRemovingProductId(productId);
 
     try {
@@ -103,6 +103,7 @@ function Pannier() {
       setProducts((currentProducts) =>
         currentProducts.filter((product) => product.id !== productId),
       );
+      setProductToRemove(null);
       notification.setStatus("success");
       notification.setMessage({
         h1: "Article retiré",
@@ -112,6 +113,15 @@ function Pannier() {
     } finally {
       setRemovingProductId(null);
     }
+  }
+
+  function requestRemoveItem(
+    event: React.MouseEvent<HTMLButtonElement>,
+    product: (typeof items)[number],
+  ) {
+    event.stopPropagation();
+    if (removingProductId) return;
+    setProductToRemove(product);
   }
 
   return (
@@ -166,13 +176,9 @@ function Pannier() {
                       title="Retirer du panier"
                       disabled={removingProductId === product.id}
                       aria-busy={removingProductId === product.id}
-                      onClick={(event) => handleRemoveItem(event, product.id)}
+                      onClick={(event) => requestRemoveItem(event, product)}
                     >
-                      {removingProductId === product.id ? (
-                        "..."
-                      ) : (
-                        <IoTrashBinOutline className="icon" />
-                      )}
+                      <IoTrashBinOutline className="icon" />
                     </button>
                   </div>
                 </div>
@@ -181,6 +187,14 @@ function Pannier() {
           })
         )}
       </section>
+      {productToRemove && (
+        <ConfirmDelete
+          productName={productToRemove.name}
+          isLoading={removingProductId === productToRemove.id}
+          onCancel={() => setProductToRemove(null)}
+          onConfirm={handleRemoveItem}
+        />
+      )}
     </main>
   );
 }
