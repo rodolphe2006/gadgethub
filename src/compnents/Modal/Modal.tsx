@@ -39,8 +39,11 @@ function Modal() {
 
     if (!details || !id || isOrdering) return;
 
-    const whatsappPopup =
-      window.open("about:blank", "_blank", "noopener,noreferrer");
+    const whatsappPopup = window.open(
+      "about:blank",
+      "_blank",
+      "noopener,noreferrer",
+    );
     setIsOrdering(true);
 
     try {

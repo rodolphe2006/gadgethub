@@ -48,8 +48,7 @@ export function sendWhatsAppOrder(
   )}`;
 
   const targetWindow =
-    popupWindow ??
-    window.open("about:blank", "_blank", "noopener,noreferrer");
+    popupWindow ?? window.open("about:blank", "_blank", "noopener,noreferrer");
 
   if (targetWindow) {
     targetWindow.location.href = whatsappUrl;
